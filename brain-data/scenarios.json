@@ -1,0 +1,44 @@
+[
+ {
+  "scenario_id": "SC-PRESSURE",
+  "company_id": "WCIL",
+  "label": "Pressure",
+  "status": "illustrative",
+  "trigger": "Price competition, delayed collections and weak asset utilisation.",
+  "base_fact_id": "F007",
+  "base_metric": "revenue_operations",
+  "base_period": "FY2026",
+  "annual_growth": 0.05,
+  "ebitda_margin": 0.04,
+  "horizon_years": 4,
+  "source_id": "WCIL-CTX-04"
+ },
+ {
+  "scenario_id": "SC-CONTINUITY",
+  "company_id": "WCIL",
+  "label": "Continuity",
+  "status": "illustrative",
+  "trigger": "Gradual stabilisation.",
+  "base_fact_id": "F007",
+  "base_metric": "revenue_operations",
+  "base_period": "FY2026",
+  "annual_growth": 0.1,
+  "ebitda_margin": 0.0465,
+  "horizon_years": 4,
+  "source_id": "WCIL-CTX-04"
+ },
+ {
+  "scenario_id": "SC-IMPROVEMENT",
+  "company_id": "WCIL",
+  "label": "Improvement",
+  "status": "illustrative",
+  "trigger": "Stronger terminal/asset utilisation, EXIM recovery and pricing.",
+  "base_fact_id": "F007",
+  "base_metric": "revenue_operations",
+  "base_period": "FY2026",
+  "annual_growth": 0.12,
+  "ebitda_margin": 0.07,
+  "horizon_years": 4,
+  "source_id": "WCIL-CTX-04"
+ }
+]

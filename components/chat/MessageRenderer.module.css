@@ -1,0 +1,135 @@
+.root {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--text-primary);
+}
+
+.heading {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0.9em 0 0.35em;
+  line-height: 1.3;
+}
+.h1 { font-size: 20px; color: var(--text-primary); }
+.h2 { font-size: 17px; color: var(--text-primary); }
+.h3 { font-size: 14px; color: var(--accent-blue-light); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.para {
+  margin: 0 0 0.6em;
+  color: var(--text-secondary);
+}
+.para strong { color: var(--text-primary); font-weight: 600; }
+
+.list,
+.olist {
+  margin: 0.4em 0 0.8em 1.2em;
+  padding: 0;
+  color: var(--text-secondary);
+}
+.li {
+  margin-bottom: 0.3em;
+  padding-left: 0.25em;
+}
+.li strong { color: var(--text-primary); font-weight: 600; }
+
+.inlineCode {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--accent-blue-light);
+}
+
+/* Metric lines — financial data display */
+.metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-green);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 4px 0;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+}
+.metric strong { color: var(--accent-green); }
+
+/* GVM-700 governance tags */
+.tag {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid;
+}
+.tagLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-top: 1px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.tagGvm {
+  background: rgba(0, 214, 143, 0.08);
+  border-color: rgba(0, 214, 143, 0.3);
+  color: var(--accent-green);
+}
+.tagGvm .tagLabel { background: rgba(0, 214, 143, 0.15); color: var(--accent-green); }
+
+.tagDel {
+  background: rgba(13, 110, 253, 0.08);
+  border-color: rgba(13, 110, 253, 0.3);
+  color: var(--accent-blue-light);
+}
+.tagDel .tagLabel { background: rgba(13, 110, 253, 0.15); color: var(--accent-blue-light); }
+
+.tagSrc {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: var(--text-secondary);
+}
+.tagSrc .tagLabel { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); }
+
+.tagSpec {
+  background: rgba(255, 170, 0, 0.08);
+  border-color: rgba(255, 170, 0, 0.3);
+  color: var(--accent-amber);
+}
+.tagSpec .tagLabel { background: rgba(255, 170, 0, 0.15); color: var(--accent-amber); }
+
+.hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.spacer { height: 6px; }
+
+/* Blinking streaming cursor */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent-blue-light);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: blink 0.9s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

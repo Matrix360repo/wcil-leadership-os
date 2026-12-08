@@ -1,0 +1,36 @@
+{
+  "company_id": "WCIL",
+  "legal_name": "Western Carriers (India) Limited",
+  "cin": "L63090WB2011PLC161111",
+  "as_of": "2026-12-05",
+  "version": "2.0.0",
+  "status": "development_seed_with_consulting_context_not_complete_original_archive",
+  "counts": {
+    "sources": 79,
+    "facts": 51,
+    "entities": 17,
+    "events": 9,
+    "gaps": 14,
+    "passages": 67
+  },
+  "original_external_documents_archived": 0,
+  "raw_inventory_quarantined": true,
+  "original_report_sha256": "8a45e040793bb5c7a043ed9f8d0324b76c02ef85676211451f1306856c1c22d3",
+  "original_inventory_sha256": "42b9975cb32c151e0f4d365a6a03706daa349da4229437a6727e4b1fa26a1526",
+  "context_documents": 8,
+  "context_passages": 27,
+  "integrity_check": "ok",
+  "v2_tests": {
+    "database_integrity": "pass",
+    "source_passage_referential_integrity": "pass",
+    "company_isolation_sources": "pass",
+    "fts_index_count": "pass",
+    "context_query": "pass"
+  },
+  "limitations": [
+    "Original external PDFs not archived",
+    "Financial facts not independently reverified in V2",
+    "No live ERP/production integration",
+    "Context consolidated from available conversation, not every historical chat"
+  ]
+}

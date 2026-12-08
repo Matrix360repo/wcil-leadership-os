@@ -1,0 +1,176 @@
+.panel {
+  width: 300px;
+  min-width: 260px;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  font-family: var(--font);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+.close:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+.body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Field group */
+.fieldGroup { display: flex; flex-direction: column; gap: 6px; }
+
+.fieldRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fieldValue {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slider — custom styling via CSS custom properties */
+.sliderWrap { position: relative; }
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color) 0%,
+    var(--color) var(--fill),
+    var(--border) var(--fill),
+    var(--border) 100%
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color);
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 1px var(--color);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color);
+  border: 2px solid var(--bg-primary);
+  cursor: pointer;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Depth mode toggle */
+.depthRow {
+  display: flex;
+  gap: 4px;
+}
+
+.depthBtn {
+  flex: 1;
+  padding: 6px 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.depthBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.depthActive {
+  background: rgba(13, 110, 253, 0.15) !important;
+  border-color: rgba(13, 110, 253, 0.5) !important;
+  color: var(--accent-blue-light) !important;
+  font-weight: 600;
+}
+
+.depthDesc {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* GVM governance note */
+.govNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(0, 214, 143, 0.06);
+  border: 1px solid rgba(0, 214, 143, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  color: var(--accent-green);
+  line-height: 1.4;
+}
+.govIcon { font-size: 12px; flex-shrink: 0; }

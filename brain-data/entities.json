@@ -1,0 +1,205 @@
+[
+ {
+  "entity_id": "E001",
+  "company_id": "WCIL",
+  "name": "Rajendra Sethia",
+  "relationship": "Founder, Chairman and Managing Director; principal shareholder",
+  "source_id": "KS-EXEC-2026",
+  "report_line": 25,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E002",
+  "company_id": "WCIL",
+  "name": "Kanishka Sethia",
+  "relationship": "Whole-Time Director, Chief Executive Officer and Chief Financial Officer (CFO as additional charge from 12 Apr 2025); promoter",
+  "source_id": "KS-EXEC-2026",
+  "report_line": 25,
+  "verification": "research_derived_pending_primary_review",
+  "profile": {
+   "role": "leader",
+   "titles": [
+    "Whole-Time Director",
+    "Chief Executive Officer",
+    "Chief Financial Officer (additional charge from 12 April 2025)"
+   ],
+   "cfo_note": "The Board assigned the CFO role as additional charge; the FY26 annual report says the Board was selecting a suitable CFO. Check the latest filing before describing a separate CFO.",
+   "din": "00267232",
+   "director_since": "2011-03-23",
+   "education": [
+    "B.Sc., Bentley College, Waltham, Massachusetts",
+    "MBA, McCallum Graduate School of Business, Bentley College"
+   ],
+   "experience": "More than 20 years in logistics, specialising in complex supply-chain management; associated with the company since incorporation (company disclosures).",
+   "industry_roles": [
+    "Chairman, National Expert Committee on Logistics and Supply Chain, Indian Chamber of Commerce (since 2018, per company disclosures)"
+   ],
+   "recognition": [
+    "Felicitated by CONCOR India on 12 Sep 2016 for leadership in logistics and supply chain — company-posted; CONCOR citation not yet obtained."
+   ],
+   "locator": "KS-EXEC-2026.pdf page=2"
+  }
+ },
+ {
+  "entity_id": "E003",
+  "company_id": "WCIL",
+  "name": "F.M. Carriers Private Limited",
+  "relationship": "associate at IPO; 31.43%",
+  "source_id": "WCIL-008",
+  "report_line": 35,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E004",
+  "company_id": "WCIL",
+  "name": "Success Suppliers Private Limited",
+  "relationship": "associate at IPO; 33.33%",
+  "source_id": "WCIL-008",
+  "report_line": 36,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E005",
+  "company_id": "WCIL",
+  "name": "SMP Properties Private Limited",
+  "relationship": "associate at IPO; 22.97%",
+  "source_id": "WCIL-008",
+  "report_line": 37,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E006",
+  "company_id": "WCIL",
+  "name": "Western Skyvilla Private Limited",
+  "relationship": "former subsidiary; exited May 2023",
+  "source_id": "WCIL-008",
+  "report_line": 38,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E007",
+  "company_id": "WCIL",
+  "name": "Western Group Limited",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E008",
+  "company_id": "WCIL",
+  "name": "Western Logistics",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E009",
+  "company_id": "WCIL",
+  "name": "Western Ware Housing",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E010",
+  "company_id": "WCIL",
+  "name": "Western Apartments",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E011",
+  "company_id": "WCIL",
+  "name": "Western Conglomerate",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E012",
+  "company_id": "WCIL",
+  "name": "Western Kraft & Paper",
+  "relationship": "related-party ecosystem FY2026",
+  "source_id": "WCIL-001",
+  "report_line": 29,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E013",
+  "company_id": "WCIL",
+  "name": "Jindal Stainless",
+  "relationship": "customer and equipment co-development partner",
+  "source_id": "WCIL-061",
+  "report_line": 13,
+  "verification": "primary_checked"
+ },
+ {
+  "entity_id": "E014",
+  "company_id": "WCIL",
+  "name": "CONCOR",
+  "relationship": "rail operator partner",
+  "source_id": "WCIL-061",
+  "report_line": 13,
+  "verification": "primary_checked"
+ },
+ {
+  "entity_id": "E015",
+  "company_id": "WCIL",
+  "name": "Hindustan Zinc",
+  "relationship": "reported customer; contract duplication unresolved",
+  "source_id": "NEWS-HZL",
+  "report_line": 131,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E016",
+  "company_id": "WCIL",
+  "name": "Devaliya MMCT",
+  "relationship": "infrastructure asset",
+  "source_id": "WCIL-011",
+  "report_line": 102,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E017",
+  "company_id": "WCIL",
+  "name": "Kolkata GCD terminal",
+  "relationship": "infrastructure asset",
+  "source_id": "WCIL-011",
+  "report_line": 11,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "entity_id": "E018",
+  "company_id": "WCIL",
+  "name": "Syama Prasad Mookerjee Port Authority",
+  "relationship": "Port authority counterparty — 15-year Kolkata general cargo terminal agreement",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review"
+ },
+ {
+  "entity_id": "E019",
+  "company_id": "WCIL",
+  "name": "Indian Chamber of Commerce",
+  "relationship": "Industry body — CEO chairs its National Expert Committee on Logistics and Supply Chain",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review"
+ },
+ {
+  "entity_id": "E020",
+  "company_id": "WCIL",
+  "name": "CRISIL Ratings",
+  "relationship": "Credit rating agency — A-/A2+ profile; outlook revised to Stable (Sep 2025)",
+  "source_id": "WCIL-033",
+  "report_line": 117,
+  "verification": "primary_checked"
+ }
+]

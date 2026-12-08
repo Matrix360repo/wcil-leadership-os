@@ -1,0 +1,153 @@
+[
+ {
+  "event_id": "EV001",
+  "company_id": "WCIL",
+  "event_date": "2011-03-23",
+  "event": "Incorporation",
+  "source_id": "WCIL-008",
+  "report_line": 5,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV002",
+  "company_id": "WCIL",
+  "event_date": "2013-02",
+  "event": "Conversion to public company",
+  "source_id": "WCIL-008",
+  "report_line": 5,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV003",
+  "company_id": "WCIL",
+  "event_date": "2013-07-01",
+  "event": "Predecessor business transferred",
+  "source_id": "WCIL-008",
+  "report_line": 34,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV004",
+  "company_id": "WCIL",
+  "event_date": "2023-05",
+  "event": "Western Skyvilla exit",
+  "source_id": "WCIL-008",
+  "report_line": 38,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV005",
+  "company_id": "WCIL",
+  "event_date": "2024-09-24",
+  "event": "NSE and BSE listing",
+  "source_id": "WCIL-008",
+  "report_line": 5,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV006",
+  "company_id": "WCIL",
+  "event_date": "2025-06",
+  "event": "Jindal domestic and EXIM order announcements",
+  "source_id": "NEWS-JSL-558",
+  "report_line": 104,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV007",
+  "company_id": "WCIL",
+  "event_date": "2025-09-26",
+  "event": "CRISIL outlook revised to Stable",
+  "source_id": "WCIL-033",
+  "report_line": 117,
+  "verification": "primary_checked"
+ },
+ {
+  "event_id": "EV008",
+  "company_id": "WCIL",
+  "event_date": "2026-09-30",
+  "event": "H1 FY27 reporting period end",
+  "source_id": "WCIL-009",
+  "report_line": 90,
+  "verification": "research_derived_pending_primary_review"
+ },
+ {
+  "event_id": "EV009",
+  "company_id": "WCIL",
+  "event_date": "2026-12-03",
+  "event": "Coil-tainer rake flag-off",
+  "source_id": "WCIL-061",
+  "report_line": 13,
+  "verification": "primary_checked"
+ },
+ {
+  "event_id": "EV010",
+  "company_id": "WCIL",
+  "event_date": "1972",
+  "event": "Rajendra Sethia establishes the rail-focused logistics business (operating heritage)",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": "Company states 1972; CRISIL cites 1976 — unresolved (gap G13)."
+ },
+ {
+  "event_id": "EV011",
+  "company_id": "WCIL",
+  "event_date": "2016-09-12",
+  "event": "CONCOR felicitates Kanishka Sethia for leadership in logistics (company-posted)",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ },
+ {
+  "event_id": "EV012",
+  "company_id": "WCIL",
+  "event_date": "2025-04-12",
+  "event": "Kanishka Sethia takes additional charge as CFO",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ },
+ {
+  "event_id": "EV013",
+  "company_id": "WCIL",
+  "event_date": "2025-06-26",
+  "event": "Kanishka Sethia interview on Zee Business (vision, expansion, Jindal order)",
+  "source_id": "MEDIA-ZEE",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ },
+ {
+  "event_id": "EV014",
+  "company_id": "WCIL",
+  "event_date": "2026-05-18",
+  "event": "Q4 FY26 earnings call (working capital, capex calibration, Devaliya)",
+  "source_id": "TR-2026-03-31",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ },
+ {
+  "event_id": "EV015",
+  "company_id": "WCIL",
+  "event_date": "2026-09",
+  "event": "Kolkata General Goods Terminal Phase I operational",
+  "source_id": "KS-EXEC-2026",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ },
+ {
+  "event_id": "EV016",
+  "company_id": "WCIL",
+  "event_date": "2026-11-16",
+  "event": "Q2/H1 FY27 earnings call (receivable-days objective, FY27 capex ~₹100 crore)",
+  "source_id": "WCIL-010",
+  "report_line": null,
+  "verification": "supplied_research_pending_primary_review",
+  "notes": ""
+ }
+]

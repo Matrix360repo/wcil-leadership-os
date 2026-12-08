@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/intel?job=competitors",
+      "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/cron/intel?job=news",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/refresh-stats",
+      "schedule": "30 1 * * *"
+    }
+  ]
+}

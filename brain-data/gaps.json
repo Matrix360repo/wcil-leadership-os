@@ -1,0 +1,128 @@
+[
+  {
+    "gap_id": "G01",
+    "company_id": "WCIL",
+    "issue": "Original archive incomplete",
+    "proposed_owner": "Research",
+    "action": "Acquire P0 documents and hash originals",
+    "source_id": "CAT-FIN",
+    "status": "open"
+  },
+  {
+    "gap_id": "G02",
+    "company_id": "WCIL",
+    "issue": "MCA filing packet and charges",
+    "proposed_owner": "Legal",
+    "action": "Obtain AOC-4, MGT-7, PAS-3, SH-7, DIR-12, MGT-14, CHG forms as applicable",
+    "source_id": "MCA",
+    "status": "open"
+  },
+  {
+    "gap_id": "G03",
+    "company_id": "WCIL",
+    "issue": "Receivable period mismatch and scope",
+    "proposed_owner": "Finance",
+    "action": "Reconcile 6952m date and annual/interim accounting scopes",
+    "source_id": "WCIL-009",
+    "status": "open"
+  },
+  {
+    "gap_id": "G04",
+    "company_id": "WCIL",
+    "issue": "Customer margin and concentration",
+    "proposed_owner": "Commercial",
+    "action": "Request customer-level revenue, contribution and renewal terms",
+    "source_id": "REPORT",
+    "status": "open"
+  },
+  {
+    "gap_id": "G05",
+    "company_id": "WCIL",
+    "issue": "Debtor ageing and collections",
+    "proposed_owner": "Finance",
+    "action": "Obtain ageing, subsequent receipts and credit terms",
+    "source_id": "REPORT",
+    "status": "open"
+  },
+  {
+    "gap_id": "G06",
+    "company_id": "WCIL",
+    "issue": "Asset and terminal returns",
+    "proposed_owner": "Operations",
+    "action": "Obtain capacity, throughput, unit costs, capex and utilisation",
+    "source_id": "REPORT",
+    "status": "open"
+  },
+  {
+    "gap_id": "G07",
+    "company_id": "WCIL",
+    "issue": "Hindustan Zinc duplicate event",
+    "proposed_owner": "Research",
+    "action": "Reconcile original filing date and contract ID",
+    "source_id": "NEWS-HZL",
+    "status": "open"
+  },
+  {
+    "gap_id": "G08",
+    "company_id": "WCIL",
+    "issue": "CARE rating instrument",
+    "proposed_owner": "Finance",
+    "action": "Resolve facility, date and withdrawal status",
+    "source_id": "CARE",
+    "status": "open"
+  },
+  {
+    "gap_id": "G09",
+    "company_id": "WCIL",
+    "issue": "Lender covenants and securities",
+    "proposed_owner": "Finance",
+    "action": "Obtain loan agreements and charges",
+    "source_id": "MCA",
+    "status": "open"
+  },
+  {
+    "gap_id": "G10",
+    "company_id": "WCIL",
+    "issue": "Court/tax docket",
+    "proposed_owner": "Legal",
+    "action": "Acquire official underlying records",
+    "source_id": "LEGAL",
+    "status": "open"
+  },
+  {
+    "gap_id": "G11",
+    "company_id": "WCIL",
+    "issue": "Company goals and targets",
+    "proposed_owner": "CEO office",
+    "action": "Confirm approved mission, vision, budgets, strategic targets and thresholds",
+    "source_id": "REPORT",
+    "status": "open"
+  },
+  {
+    "gap_id": "G12",
+    "company_id": "WCIL",
+    "issue": "Prior 72-record workbook absent",
+    "proposed_owner": "Research",
+    "action": "Import original workbook if supplied; crosswalk identifiers",
+    "source_id": "REPORT",
+    "status": "open"
+  },
+  {
+    "gap_id": "G13",
+    "company_id": "WCIL",
+    "issue": "Operating heritage date disagreement",
+    "proposed_owner": "Research",
+    "action": "Resolve company 1972 vs CRISIL 1976; distinguish founding from legal incorporation",
+    "source_id": "WCIL-033",
+    "status": "open"
+  },
+  {
+    "gap_id": "G14",
+    "company_id": "WCIL",
+    "issue": "Peer records in source scan",
+    "proposed_owner": "Research",
+    "action": "Keep CJ Darcl in separate benchmark namespace; never merge financials",
+    "source_id": "INVENTORY",
+    "status": "open"
+  }
+]

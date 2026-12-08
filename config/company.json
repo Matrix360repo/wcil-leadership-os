@@ -1,0 +1,658 @@
+{
+  "_comment": "Single source of company identity and dashboard settings. Code reads everything company-specific from here or from the Company Brain (brain-data → Supabase). To onboard another company, copy this file and its brain-data; no code changes needed.",
+  "id": "WCIL",
+  "legalName": "Western Carriers (India) Limited",
+  "shortName": "Western Carriers",
+  "abbreviation": "WCIL",
+  "aliases": [
+    "western carriers",
+    "wcil",
+    "western"
+  ],
+  "cin": "L63090WB2011PLC161111",
+  "listing": {
+    "exchanges": [
+      "NSE",
+      "BSE"
+    ],
+    "nseSymbol": "WCIL",
+    "bseCode": "544258",
+    "isin": "INE0CJF01024",
+    "listedOn": "2024-09-24"
+  },
+  "website": "https://western-carriers.com",
+  "registeredOffice": "2/6 Sarat Bose Road, 2nd Floor, Kolkata, West Bengal 700020",
+  "headquarters": "Kolkata, India",
+  "industry": "rail-focused multimodal logistics (asset-light 4PL: rail, road, coastal and inland water, air, warehousing, customs and port services)",
+  "country": "India",
+  "currency": "INR",
+  "fiscalYearEnd": "03-31",
+  "displayUnit": "INR_crore",
+  "webContext": "Western Carriers (India) Limited (NSE: WCIL, BSE: 544258), a Kolkata-headquartered, rail-focused multimodal logistics company listed in September 2024",
+  "primaryDomains": [
+    "sebi.gov.in",
+    "nseindia.com",
+    "bseindia.com",
+    "western-carriers.com",
+    "crisil.com",
+    "crisilratings.com",
+    "careratings.com",
+    "mca.gov.in"
+  ],
+  "leader": {
+    "entityId": "E002",
+    "name": "Kanishka Sethia",
+    "title": "Whole-Time Director, CEO & CFO",
+    "shortTitle": "CEO",
+    "sourceId": "KS-EXEC-2026"
+  },
+  "executiveResearch": {
+    "sourceId": "KS-EXEC-2026",
+    "pagesFile": "executive_research_pdf_pages.json",
+    "file": "Kanishka_Sethia_Western_Carriers_Complete_Executive_Research.pdf",
+    "tags": [
+      "executive_research",
+      "kanishka_sethia",
+      "leadership"
+    ]
+  },
+  "consultancy": {
+    "name": "Matrix360",
+    "contactLabel": "Consult Matrix360"
+  },
+  "newsTopics": [
+    "Indian logistics and freight industry news",
+    "Indian Railways freight, rake availability, container rail and Gati Shakti cargo terminal developments",
+    "EXIM container trade, port congestion, shipping schedules and Kolkata / Haldia port news",
+    "metals and steel logistics, tiles and ceramics (Morbi), FMCG and industrial chemicals freight demand",
+    "government policy, regulation and tax changes affecting multimodal logistics",
+    "diesel prices, freight rates, haulage charges and logistics costs",
+    "logistics contracts, mergers, listings and investments in India",
+    "Nepal, Bangladesh and Bhutan cross-border trade and transit logistics"
+  ],
+  "competitorCount": 8,
+  "competitorHint": "Indian listed and private multimodal / rail-linked container logistics providers",
+  "trackedMetrics": [
+    {
+      "metric": "revenue_operations",
+      "label": "Revenue from operations (consolidated)",
+      "unit": "INR_million",
+      "kind": "flow"
+    },
+    {
+      "metric": "ebitda",
+      "label": "EBITDA (consolidated)",
+      "unit": "INR_million",
+      "kind": "flow"
+    },
+    {
+      "metric": "pat",
+      "label": "Profit after tax (consolidated)",
+      "unit": "INR_million",
+      "kind": "flow"
+    },
+    {
+      "metric": "ebitda_margin",
+      "label": "EBITDA margin",
+      "unit": "percent",
+      "kind": "percent"
+    },
+    {
+      "metric": "container_throughput",
+      "label": "Container throughput",
+      "unit": "TEU",
+      "kind": "flow"
+    },
+    {
+      "metric": "trade_receivables",
+      "label": "Trade receivables (standalone)",
+      "unit": "INR_million",
+      "kind": "stock"
+    },
+    {
+      "metric": "borrowings",
+      "label": "Total borrowings",
+      "unit": "INR_million",
+      "kind": "stock"
+    },
+    {
+      "metric": "promoter_holding",
+      "label": "Promoter and promoter group shareholding",
+      "unit": "percent",
+      "kind": "stock"
+    }
+  ],
+  "dashboard": {
+    "homeTiles": [
+      {
+        "metric": "revenue_operations",
+        "label": "Revenue",
+        "pick": "latest_fy",
+        "format": "inr",
+        "delta": "yoy"
+      },
+      {
+        "metric": "ebitda",
+        "label": "EBITDA",
+        "pick": "latest_fy",
+        "format": "inr",
+        "sub": {
+          "metric": "ebitda_margin",
+          "format": "pct",
+          "suffix": " margin"
+        }
+      },
+      {
+        "metric": "pat",
+        "label": "PAT",
+        "pick": "latest_fy",
+        "format": "inr",
+        "delta": "yoy"
+      },
+      {
+        "metric": "ebitda_margin",
+        "label": "EBITDA margin (latest)",
+        "pick": "latest",
+        "format": "pct",
+        "delta": "vs_fy",
+        "higherIsBetter": true
+      },
+      {
+        "metric": "container_throughput",
+        "label": "Throughput",
+        "pick": "latest_fy",
+        "format": "int",
+        "suffix": " TEU"
+      },
+      {
+        "metric": "receivable_days",
+        "label": "Receivable days",
+        "pick": "latest_fy",
+        "format": "days",
+        "delta": "yoy",
+        "higherIsBetter": false
+      },
+      {
+        "metric": "borrowings",
+        "label": "Borrowings",
+        "pick": "latest",
+        "format": "inr"
+      },
+      {
+        "metric": "customers",
+        "label": "Customers",
+        "pick": "latest",
+        "format": "int"
+      }
+    ],
+    "charts": [
+      {
+        "id": "rev-margin",
+        "title": "Revenue and EBITDA margin",
+        "bars": "revenue_operations",
+        "line": "ebitda_margin",
+        "periods": "fy"
+      },
+      {
+        "id": "ebitda",
+        "title": "EBITDA by year",
+        "bars": "ebitda",
+        "periods": "fy"
+      },
+      {
+        "id": "teu",
+        "title": "TEU mix — domestic vs EXIM",
+        "stack": [
+          "domestic_teu",
+          "exim_teu"
+        ],
+        "periods": "all"
+      }
+    ],
+    "financeMetrics": [
+      "revenue_operations",
+      "ebitda",
+      "ebitda_margin",
+      "pat",
+      "operating_cash_flow",
+      "trade_receivables",
+      "receivable_days",
+      "borrowings",
+      "cash_equivalents",
+      "other_bank_balances"
+    ],
+    "capitalMetrics": [
+      "ipo_fresh_issue",
+      "ipo_net_proceeds",
+      "ipo_debt_repayment_object",
+      "ipo_general_corporate_object",
+      "ipo_capex_object",
+      "ipo_capex_used",
+      "ipo_capex_unutilised",
+      "capex_plan",
+      "capex_completed"
+    ],
+    "operationsMetrics": [
+      "container_throughput",
+      "domestic_teu",
+      "exim_teu",
+      "domestic_teu_share",
+      "container_throughput_growth_yoy",
+      "domestic_teu_growth_yoy",
+      "branches",
+      "states",
+      "zonal_offices",
+      "leased_warehouses",
+      "warehouse_states",
+      "rake_handling_points",
+      "gps_trucks",
+      "containers",
+      "equipment_units",
+      "devaliya_area",
+      "coil_tainers_flagged_off",
+      "kolkata_terminal_agreement_term"
+    ],
+    "commercialMetrics": [
+      "customers",
+      "revenue_share_customers_over_3_years",
+      "top10_customer_retention",
+      "metals_cargo_share_expected",
+      "jindal_order_domestic",
+      "jindal_order_exim"
+    ],
+    "peopleMetrics": [
+      "employees",
+      "average_employee_tenure"
+    ],
+    "ownershipMetrics": [
+      "promoter_holding",
+      "holding_rajendra_sethia",
+      "holding_kanishka_sethia"
+    ],
+    "riskMetrics": [
+      "contingent_railway_claim",
+      "contingent_income_tax",
+      "contingent_gst"
+    ],
+    "targets": [
+      {
+        "metric": "receivable_days",
+        "targetMetric": "receivable_days_target",
+        "label": "Receivable days vs management objective"
+      },
+      {
+        "metric": "receivable_days",
+        "targetMetric": "receivable_days_target_eventual",
+        "label": "Receivable days vs eventual objective"
+      }
+    ],
+    "sensitivities": [
+      {
+        "id": "dso",
+        "label": "Fewer collection days",
+        "unit": "days",
+        "default": 5,
+        "min": 1,
+        "max": 30,
+        "formula": "cash_release",
+        "baseMetric": "revenue_operations"
+      },
+      {
+        "id": "margin",
+        "label": "EBITDA margin improvement",
+        "unit": "bps",
+        "default": 25,
+        "min": 5,
+        "max": 300,
+        "formula": "margin_uplift",
+        "baseMetric": "revenue_operations"
+      }
+    ],
+    "suggestedQuestions": [
+      "Why did EBITDA margin fall from FY2024 to FY2026, and what would it take to recover?",
+      "How far are receivable days from management's objective, and what cash could faster collections release?",
+      "What did management say about Devaliya and the Kolkata terminal in the November 2026 call?",
+      "How much of the IPO capex is still unutilised, and why was it delayed?",
+      "Compare the three FY2030 scenarios and the assumptions behind them.",
+      "What are the open data gaps before the board relies on these figures?"
+    ],
+    "lowerIsBetter": [
+      "receivable_days",
+      "trade_receivables",
+      "borrowings",
+      "contingent_railway_claim",
+      "contingent_income_tax",
+      "contingent_gst",
+      "ipo_capex_unutilised"
+    ]
+  },
+  "departments": [
+    {
+      "id": "ceo",
+      "name": "CEO / Management",
+      "icon": "🏛️",
+      "scope": "all",
+      "focus": "consolidated performance, margins, cash conversion, network growth and strategic risks",
+      "kpis": [
+        {
+          "metric": "revenue_operations",
+          "label": "Revenue",
+          "format": "inr"
+        },
+        {
+          "metric": "ebitda",
+          "label": "EBITDA",
+          "format": "inr"
+        },
+        {
+          "metric": "ebitda_margin",
+          "label": "EBITDA margin",
+          "format": "pct"
+        },
+        {
+          "metric": "pat",
+          "label": "PAT",
+          "format": "inr"
+        },
+        {
+          "metric": "container_throughput",
+          "label": "Throughput (TEU)",
+          "format": "int"
+        },
+        {
+          "metric": "customers",
+          "label": "Customers",
+          "format": "int"
+        },
+        {
+          "metric": "receivable_days",
+          "label": "Receivable days",
+          "format": "days"
+        },
+        {
+          "metric": "promoter_holding",
+          "label": "Promoter holding",
+          "format": "pct"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "finance",
+      "name": "Finance (CFO)",
+      "icon": "💹",
+      "scope": "own",
+      "focus": "profitability, working capital, cash flow, borrowings and IPO-proceeds deployment",
+      "kpis": [
+        {
+          "metric": "revenue_operations",
+          "label": "Revenue",
+          "format": "inr"
+        },
+        {
+          "metric": "ebitda",
+          "label": "EBITDA",
+          "format": "inr"
+        },
+        {
+          "metric": "ebitda_margin",
+          "label": "EBITDA margin",
+          "format": "pct"
+        },
+        {
+          "metric": "pat",
+          "label": "PAT",
+          "format": "inr"
+        },
+        {
+          "metric": "operating_cash_flow",
+          "label": "Operating cash flow",
+          "format": "inr"
+        },
+        {
+          "metric": "trade_receivables",
+          "label": "Trade receivables",
+          "format": "inr"
+        },
+        {
+          "metric": "receivable_days",
+          "label": "Receivable days",
+          "format": "days"
+        },
+        {
+          "metric": "borrowings",
+          "label": "Borrowings",
+          "format": "inr"
+        },
+        {
+          "metric": "cash_equivalents",
+          "label": "Cash & equivalents",
+          "format": "inr"
+        },
+        {
+          "metric": "ipo_capex_unutilised",
+          "label": "IPO capex unutilised",
+          "format": "inr"
+        }
+      ],
+      "missing": [
+        {
+          "data": "Debtor ageing, collections and credit terms by customer",
+          "system": "ERP / receivables ledger"
+        },
+        {
+          "data": "Monthly P&L and budget vs actual",
+          "system": "ERP finance module"
+        },
+        {
+          "data": "Lender covenants and security",
+          "system": "Treasury / loan documents"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations (COO)",
+      "icon": "🚆",
+      "scope": "own",
+      "focus": "rail and road network, TEU throughput, terminals, containers and asset utilisation",
+      "kpis": [
+        {
+          "metric": "container_throughput",
+          "label": "Throughput",
+          "format": "int"
+        },
+        {
+          "metric": "domestic_teu",
+          "label": "Domestic TEU",
+          "format": "int"
+        },
+        {
+          "metric": "exim_teu",
+          "label": "EXIM TEU",
+          "format": "int"
+        },
+        {
+          "metric": "domestic_teu_share",
+          "label": "Domestic share",
+          "format": "pct"
+        },
+        {
+          "metric": "rake_handling_points",
+          "label": "Rake-handling points",
+          "format": "int"
+        },
+        {
+          "metric": "gps_trucks",
+          "label": "GPS trucks",
+          "format": "int"
+        },
+        {
+          "metric": "containers",
+          "label": "Containers",
+          "format": "int"
+        },
+        {
+          "metric": "leased_warehouses",
+          "label": "Leased warehouses",
+          "format": "int"
+        },
+        {
+          "metric": "branches",
+          "label": "Branches",
+          "format": "int"
+        }
+      ],
+      "missing": [
+        {
+          "data": "Terminal capacity, utilisation, dwell time and turnaround",
+          "system": "Terminal operating system"
+        },
+        {
+          "data": "Contribution per TEU by corridor",
+          "system": "TMS + finance"
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial",
+      "icon": "🤝",
+      "scope": "own",
+      "focus": "customer economics, contracts, cargo mix and pipeline",
+      "kpis": [
+        {
+          "metric": "customers",
+          "label": "Customers",
+          "format": "int"
+        },
+        {
+          "metric": "revenue_share_customers_over_3_years",
+          "label": "Revenue from 3+ yr customers",
+          "format": "pct"
+        },
+        {
+          "metric": "top10_customer_retention",
+          "label": "Top-10 retention",
+          "format": "pct"
+        },
+        {
+          "metric": "metals_cargo_share_expected",
+          "label": "Expected metals share",
+          "format": "pct"
+        },
+        {
+          "metric": "jindal_order_domestic",
+          "label": "Jindal domestic order (contract value)",
+          "format": "inr"
+        },
+        {
+          "metric": "jindal_order_exim",
+          "label": "Jindal EXIM order (contract value)",
+          "format": "inr"
+        }
+      ],
+      "missing": [
+        {
+          "data": "Customer-level revenue, margin and concentration",
+          "system": "CRM / ERP"
+        },
+        {
+          "data": "Contracted vs delivered volumes and renewals",
+          "system": "CRM / contract register"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "name": "People (HR)",
+      "icon": "👥",
+      "scope": "own",
+      "focus": "headcount, tenure, safety and capability",
+      "kpis": [
+        {
+          "metric": "employees",
+          "label": "Employees",
+          "format": "int"
+        },
+        {
+          "metric": "average_employee_tenure",
+          "label": "Average tenure (years)",
+          "format": "x"
+        }
+      ],
+      "missing": [
+        {
+          "data": "Hiring, attrition, attendance and safety incidents",
+          "system": "HRMS"
+        }
+      ]
+    }
+  ],
+  "metricLabels": {
+    "revenue_operations": "Revenue from operations",
+    "ebitda": "EBITDA",
+    "ebitda_margin": "EBITDA margin",
+    "pat": "Profit after tax",
+    "container_throughput": "Container throughput",
+    "trade_receivables": "Trade receivables",
+    "borrowings": "Total borrowings",
+    "operating_cash_flow": "Operating cash flow",
+    "receivable_days": "Receivable days",
+    "receivable_days_target": "Receivable-days objective (management)",
+    "receivable_days_target_eventual": "Eventual receivable-days objective (management)",
+    "promoter_holding": "Promoter & promoter group holding",
+    "holding_rajendra_sethia": "Rajendra Sethia holding",
+    "holding_kanishka_sethia": "Kanishka Sethia holding",
+    "cash_equivalents": "Cash and cash equivalents",
+    "other_bank_balances": "Other bank balances",
+    "ipo_capex_object": "IPO capex object",
+    "ipo_capex_used": "IPO capex deployed",
+    "ipo_capex_unutilised": "IPO capex unutilised",
+    "ipo_fresh_issue": "IPO fresh issue",
+    "ipo_net_proceeds": "IPO net proceeds",
+    "ipo_debt_repayment_object": "IPO debt-repayment object",
+    "ipo_general_corporate_object": "IPO general corporate purposes",
+    "capex_plan": "FY27 capex plan (management)",
+    "capex_completed": "Capex completed",
+    "branches": "Branches",
+    "states": "States covered",
+    "zonal_offices": "Zonal offices",
+    "leased_warehouses": "Leased warehouses",
+    "warehouse_states": "States with warehouses",
+    "rake_handling_points": "Rake-handling points",
+    "gps_trucks": "GPS-enabled trucks",
+    "containers": "Containers",
+    "equipment_units": "Equipment units",
+    "customers": "Customers",
+    "devaliya_area": "Devaliya terminal area",
+    "coil_tainers_flagged_off": "Coil-tainers flagged off",
+    "jindal_order_domestic": "Jindal Stainless domestic order (contract value)",
+    "jindal_order_exim": "Jindal Stainless EXIM order (contract value)",
+    "employees": "Employees",
+    "average_employee_tenure": "Average employee tenure",
+    "revenue_share_customers_over_3_years": "Revenue from 3+ year customers",
+    "top10_customer_retention": "Top-10 customer retention",
+    "container_throughput_growth_yoy": "TEU growth (YoY)",
+    "domestic_teu": "Domestic TEU",
+    "exim_teu": "EXIM TEU",
+    "domestic_teu_share": "Domestic share of TEU",
+    "domestic_teu_growth_yoy": "Domestic TEU growth (YoY)",
+    "metals_cargo_share_expected": "Expected metals share of cargo (management)",
+    "kolkata_terminal_agreement_term": "Kolkata terminal agreement term",
+    "contingent_railway_claim": "Contingent: railway claim",
+    "contingent_income_tax": "Contingent: income tax",
+    "contingent_gst": "Contingent: GST"
+  },
+  "newsCategories": [
+    "Policy & Regulation",
+    "Rail & Port Infrastructure",
+    "Market & Demand",
+    "Fuel & Costs",
+    "Deals & Investments",
+    "Technology",
+    "Warehousing & Terminals",
+    "Customers & Sectors",
+    "Competitors"
+  ]
+}

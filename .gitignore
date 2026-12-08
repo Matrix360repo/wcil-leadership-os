@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build
+.next/
+out/
+dist/
+build/
+
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+*.pem
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+coverage/
+.nyc_output/
+
+# Vercel
+.vercel
+
+# Scripts output
+scripts/output/
+scripts/logs/
+
+# Supabase local
+supabase/.temp/
+supabase/.env
+
+# Brain ingestion cache
+.brain-cache/
+
+# brain-data/ IS committed: it is the public research pack the app reads in
+# local preview mode and that scripts/load-brain.mjs loads into Supabase.
+.tmp-test/
+
+# Local dev helpers (machine-specific)
+.claude/

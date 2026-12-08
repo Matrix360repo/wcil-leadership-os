@@ -1,0 +1,100 @@
+.root {
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: 11px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  background: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+  font-family: inherit;
+  font-size: 11px;
+}
+.summary:hover { filter: brightness(1.1); }
+
+.ok  { border-color: rgba(0, 214, 143, 0.35); color: var(--accent-green); }
+.ok:hover { background: rgba(0, 214, 143, 0.06); }
+.fail { border-color: rgba(255, 170, 0, 0.35); color: var(--accent-amber); }
+.fail:hover { background: rgba(255, 170, 0, 0.06); }
+
+.gvmLabel { font-weight: 700; letter-spacing: 0.04em; }
+
+.delBadge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.delHC { background: rgba(255, 71, 87, 0.15); color: var(--accent-red); }
+.delHS { background: rgba(255, 170, 0, 0.15); color: var(--accent-amber); }
+.delAI { background: rgba(0, 214, 143, 0.15); color: var(--accent-green); }
+
+.srcCount { color: var(--text-muted); margin-left: auto; }
+
+.chevron {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.open { transform: rotate(90deg); }
+
+/* Expanded detail */
+.detail {
+  margin-top: 4px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.checkOk  { color: var(--accent-green); }
+.checkFail { color: var(--accent-amber); }
+
+.section {}
+.sectionTitle {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.flag {
+  font-size: 11px;
+  color: var(--accent-red);
+  padding: 2px 0;
+}
+
+.warning {
+  font-size: 11px;
+  color: var(--accent-amber);
+  padding: 2px 0;
+}
