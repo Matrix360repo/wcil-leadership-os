@@ -99,9 +99,9 @@ CREATE OR REPLACE FUNCTION public.match_passages(
 )
 RETURNS TABLE (
   id           TEXT,
-  content      TEXT,
+  company_id   TEXT,
   source_id    TEXT,
-  "sourceId"   TEXT,
+  content      TEXT,
   passage_type TEXT,
   page_ref     TEXT,
   section_ref  TEXT,
@@ -112,14 +112,14 @@ LANGUAGE sql STABLE
 AS $$
   SELECT
     p.id,
+    p.company_id,
+    p.source_id,
     p.content,
-    p.source_id,
-    p.source_id,
     p.passage_type,
     p.page_ref,
     p.section_ref,
     p.tags,
-    (1 - (p.embedding <=> query_embedding))::FLOAT AS similarity
+    1 - (p.embedding <=> query_embedding) AS similarity
   FROM public.passages p
   WHERE p.embedding IS NOT NULL
     AND 1 - (p.embedding <=> query_embedding) > match_threshold

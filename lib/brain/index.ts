@@ -7,6 +7,7 @@
 
 import { getServerClient } from '@/lib/db/client';
 import { companyStopwords } from '@/lib/company';
+import companyConfig from '@/config/company.json';
 import { hasDatabase } from '@/lib/brain/local';
 import type {
   BrainFact,
@@ -86,8 +87,26 @@ const SYNONYMS: Record<string, string[]> = {
   emissions: ['emission'], carbon: ['emission'], esg: ['emission'], containers: ['container'],
   rail: ['railway', 'container'], railway: ['railway'], branches: ['branches'], network: ['branches'],
   costs: ['cost'], cost: ['cost'], expenses: ['cost', 'expense'], margins: ['margin'], ownership: ['ownership'],
-  shareholding: ['ownership'], tax: ['tax'], equity: ['equity'], depreciation: ['depreciation'],
+  shareholding: ['ownership', 'holding'], tax: ['tax'], equity: ['equity'], depreciation: ['depreciation'],
+  promoter: ['holding'], promoters: ['holding'], stake: ['holding'], volume: ['throughput', 'teu'], volumes: ['throughput', 'teu'],
+  teu: ['throughput', 'teu'], teus: ['throughput', 'teu'], throughput: ['throughput'], domestic: ['domestic'], exim: ['exim'],
+  ipo: ['ipo'], capex: ['capex'], investment: ['capex'], contingent: ['contingent'], litigation: ['contingent'],
+  orders: ['order'], contracts: ['order'], contract: ['order'], terminal: ['terminal'], headcount: ['employee'],
 };
+
+// Order fact periods: FY2026 · H1 FY2027 · Q2 FY2027 · ISO dates (2026-09-30)
+export function periodRank(p?: string): number {
+  const s = String(p ?? '');
+  let m = s.match(/^(?:([QH])([1-4])\s+)?FY(\d{4})$/);
+  if (m) return +m[3] * 10 + (!m[1] ? 4.5 : m[1] === 'H' ? +m[2] * 2 : +m[2]);
+  m = s.match(/^(\d{4})-(\d{2})/);
+  if (m) { const mo = +m[2]; return (+m[1] + (mo > 3 ? 1 : 0)) * 10 + Math.ceil((((mo + 8) % 12) + 1) / 3) - 0.1; }
+  return 0;
+}
+
+// Headline metrics come from config/company.json (trackedMetrics), not from code
+const HEADLINE_METRICS: string[] = Array.from(new Set(((companyConfig as { trackedMetrics?: { metric: string }[] }).trackedMetrics ?? []).map((t) => t.metric)));
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 export function extractKeywords(query: string): string[] {
   const words = query.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
@@ -111,8 +130,13 @@ export function extractPeriods(query: string): string[] {
   for (const m of Array.from(q.matchAll(/q([1-4])\s*fy\s*'?(\d{2,4})/g))) found.push(`Q${m[1]} ${fy(m[2])}`);
   for (const m of Array.from(q.matchAll(/fy\s*'?(\d{2,4})\s*q([1-4])/g))) found.push(`Q${m[2]} ${fy(m[1])}`);
   q = q.replace(/q[1-4]\s*fy\s*'?\d{2,4}|fy\s*'?\d{2,4}\s*q[1-4]/g, ' ');
-  if (/june?\s*2026/.test(q)) found.push('Q1 FY2027');
-  if (/june?\s*2025/.test(q)) found.push('Q1 FY2026');
+  for (const m of Array.from(q.matchAll(/h([12])\s*fy\s*'?(\d{2,4})/g))) found.push(`H${m[1]} ${fy(m[2])}`);
+  q = q.replace(/h[12]\s*fy\s*'?\d{2,4}/g, ' ');
+  // "September 2026" → the Indian fiscal quarter it falls in (Apr–Jun = Q1 … Jan–Mar = Q4)
+  for (const m of Array.from(q.matchAll(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*,?\s*(20\d{2})/g))) {
+    const mo = MONTHS.indexOf(m[1]) + 1, y = +m[2];
+    found.push(`Q${mo >= 4 ? Math.ceil((mo - 3) / 3) : 4} FY${mo > 3 ? y + 1 : y}`);
+  }
   for (const m of Array.from(q.matchAll(/fy\s*'?(\d{2,4})/g))) found.push(fy(m[1]));
   for (const m of Array.from(q.matchAll(/20\d{2}\s*[-–\/]\s*(\d{2})\b/g))) found.push(fy(m[1]));
   return Array.from(new Set(found));
@@ -146,10 +170,9 @@ export async function searchFacts(
   if (error) throw new Error(`Facts search error: ${error.message}`);
 
   const facts = mapRows<BrainFact>(data);
-  if (keywords.length === 0) return facts.slice(0, limit);
+  if (keywords.length === 0) return facts.sort((a, b) => periodRank(b.period) - periodRank(a.period)).slice(0, limit);
 
   // Rank: more keyword hits in the metric name first, then requested period, then most recent
-  const periodRank = (p?: string) => (p ? (p.startsWith('Q1') ? 0.5 : 0) + Number(p.slice(-4)) : 0);
   const scored = facts.map((f) => {
     const metric = f.metric.toLowerCase();
     let score = keywords.reduce((s, k) => s + (metric.includes(k) ? 3 : 0) + (metric.startsWith(k) ? 2 : 0), 0);
@@ -165,12 +188,18 @@ export async function searchFacts(
     if (!metricOrder.includes(s.f.metric)) metricOrder.push(s.f.metric);
     if (metricOrder.length >= 6) break;
   }
-  if (!metricOrder.length) return scored.slice(0, limit).map((s) => s.f);
+  if (!metricOrder.length) {
+    // Nothing matched a metric name (e.g. "how is the company doing?"): give the headline metrics, every period
+    const { data: head } = await db.from('facts').select('*').in('metric', HEADLINE_METRICS);
+    return mapRows<BrainFact>(head ?? [])
+      .sort((a, b) => HEADLINE_METRICS.indexOf(a.metric) - HEADLINE_METRICS.indexOf(b.metric) || periodRank(b.period) - periodRank(a.period))
+      .slice(0, Math.max(limit, 40));
+  }
   const rank = new Map(metricOrder.map((m, i) => [m, i]));
   return facts
     .filter((f) => rank.has(f.metric))
     .sort((a, b) => rank.get(a.metric)! - rank.get(b.metric)! || periodRank(b.period) - periodRank(a.period))
-    .slice(0, Math.max(limit, 36));
+    .slice(0, Math.max(limit, 48));
 }
 
 // ─── Semantic passage search (pgvector) ──────────────────────

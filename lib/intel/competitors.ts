@@ -8,7 +8,7 @@
 //   (event_type "competitor_observation") so history builds up over time.
 // ============================================================
 import { webSearch, cleanUrl, hostOf } from '@/lib/web/search';
-import { db, companyId, getCompanyProfile, hash, normaliseTitle, extractJSON, verifiedSource, todayIST } from './core';
+import { db, companyId, getCompanyProfile, hash, normaliseTitle, extractJSON, verifiedSource, urlExists, todayIST } from './core';
 
 export const OBSERVATION_TYPES = ['Expansion', 'Service launch', 'Partnership', 'Major contract', 'Customer win', 'Technology', 'Pricing / service change', 'Financial results', 'Leadership / corporate', 'Other'];
 
@@ -37,7 +37,9 @@ export async function discoverCompetitors(force = false): Promise<Record<string,
   const known = new Set(current.map((c) => c.id));
   const candidates = items.filter((c) => c.name && !c.name.toLowerCase().includes(self)).slice(0, profile.competitorCount);
   // Each competitor must be backed by a source that was retrieved or confirmed to exist
-  const sources = await Promise.all(candidates.map((c) => verifiedSource(c.source, r.citations)));
+  // Fall back to the competitor's own official website when the cited article link can't be confirmed
+  const sources = await Promise.all(candidates.map(async (c) =>
+    (await verifiedSource(c.source, r.citations)) ?? (c.website ? await urlExists(c.website) : null)));
   const rejected = candidates.filter((_, i) => !sources[i]).map((c) => c.name);
   const rows = candidates
     .map((c, i) => ({ c, src: sources[i] }))

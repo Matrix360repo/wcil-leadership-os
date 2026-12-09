@@ -668,24 +668,26 @@ CREATE OR REPLACE FUNCTION public.match_passages(
   match_count     INT   DEFAULT 10
 )
 RETURNS TABLE (
-  id         TEXT,
-  title      TEXT,
-  content    TEXT,
-  source     TEXT,
-  page       INTEGER,
-  date       TEXT,
-  tags       TEXT[],
-  similarity FLOAT
+  id           TEXT,
+  company_id   TEXT,
+  source_id    TEXT,
+  content      TEXT,
+  passage_type TEXT,
+  page_ref     TEXT,
+  section_ref  TEXT,
+  tags         TEXT[],
+  similarity   FLOAT
 )
 LANGUAGE sql STABLE
 AS $$
   SELECT
     p.id,
-    p.title,
+    p.company_id,
+    p.source_id,
     p.content,
-    p.source,
-    p.page,
-    p.date,
+    p.passage_type,
+    p.page_ref,
+    p.section_ref,
     p.tags,
     1 - (p.embedding <=> query_embedding) AS similarity
   FROM public.passages p

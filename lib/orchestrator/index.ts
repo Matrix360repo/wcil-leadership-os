@@ -6,7 +6,7 @@
 
 import { getServerClient } from '@/lib/db/client';
 import { company, companyId, companyName, companyNamePattern } from '@/lib/company';
-import { queryBrain } from '@/lib/brain';
+import { queryBrain, periodRank } from '@/lib/brain';
 import { buildMarketIntel, departmentScope } from '@/lib/intel/brain-context';
 import { AGENT_SKILLS, DEPTH_GUIDANCE } from '@/lib/agents/skills';
 import { webSearch, hostOf } from '@/lib/web/search';
@@ -419,8 +419,8 @@ ${AGENT_SKILLS[agentId] ?? config.description}
   "Lead Insight") unless the user asks for a report or briefing.
 - Shape the answer to the question: a simple question gets a short direct answer; a complex one gets
   structure. Use bullets or a table only when they make it clearer.
-- Facts in INR_million: present them in ₹ crore (1 crore = 10 million, so divide by 10) and say so once
-  if helpful. Round percentages and crore figures to 2 decimals (e.g. 12.35%, ₹1,234.56 crore). When you compute
+- Money facts are already given in ₹ crore in the context — quote that crore figure exactly; never
+  convert the INR_million number yourself. Round percentages and crore figures to 2 decimals (e.g. 12.35%, ₹1,234.56 crore). When you compute
   something yourself, say so briefly and show the inputs.
 - Write formulas in plain text (e.g. ROCE = EBIT ÷ Capital Employed × 100). Never use LaTeX.
 - Mention a delegation level only when you recommend an action that needs approval:
@@ -455,9 +455,13 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
 
     if (brainResult.facts.length > 0) {
       contextParts.push('### Relevant Facts');
-      for (const fact of brainResult.facts.slice(0, 36)) {
+      const crore = (v: number) => `₹${(v / 10).toLocaleString('en-IN', { maximumFractionDigits: 2 })} crore`;
+      for (const fact of brainResult.facts.slice(0, 48)) {
         const tags = (fact.tags ?? []).filter((t) => t !== fact.metric).join(', ');
-        const factText = `${fact.metric.replace(/_/g, " ")} (${fact.period ?? "period n/a"}, fact ${fact.id}${tags ? `; ${tags}` : ''}): ${fact.value ?? fact.valueText ?? "n/a"} ${fact.unit ?? ""}`.trim();
+        const shown = typeof fact.value === 'number' && fact.unit === 'INR_million'
+          ? `${crore(fact.value)} (= ${fact.value} INR_million)`
+          : `${fact.value ?? fact.valueText ?? "n/a"} ${fact.unit ?? ""}`;
+        const factText = `${fact.metric.replace(/_/g, " ")} (${fact.period ?? "period n/a"}, fact ${fact.id}${tags ? `; ${tags}` : ''}): ${shown}`.trim();
         contextParts.push(`- ${factText} [Source: ${fact.sourceId}]`);
         citations.push({
           id: `fact-${fact.id}`,
@@ -480,20 +484,29 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
       const fmt = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(2).replace(/\.?0+$/, ''));
       for (const [metric, arr] of byMetric) {
         const series = (re: RegExp) => arr.filter((x) => re.test(x.period)).sort((a, b) => a.period.localeCompare(b.period));
+        const val = (x: { value: number; unit: string }) => (x.unit === 'INR_million' ? crore(x.value) : fmt(x.value));
         const describe = (s: { period: string; value: number; unit: string }[]) => s.map((x, i) => {
-          if (i === 0) return `${x.period} ${fmt(x.value)}`;
+          if (i === 0) return `${x.period} ${val(x)}`;
           const prev = s[i - 1];
           const diff = x.value - prev.value;
           const chg = pts(x.unit, metric)
             ? `${diff >= 0 ? '+' : ''}${fmt(diff)} ${/days/i.test(x.unit + metric) ? 'days' : 'pts'}`
             : `${diff >= 0 ? '+' : ''}${((diff / Math.abs(prev.value)) * 100).toFixed(1)}%`;
-          return `${x.period} ${fmt(x.value)} (${chg} vs ${prev.period})`;
+          return `${x.period} ${val(x)} (${chg} vs ${prev.period})`;
         }).join(' → ');
         const fy = series(/^FY\d{4}$/);
-        if (fy.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} [${fy[0].unit}]: ${describe(fy)}`);
+        const unitLabel = (u: string) => (u === 'INR_million' ? 'INR crore' : u);
+        if (fy.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} [${unitLabel(fy[0].unit)}]: ${describe(fy)}`);
+        // Latest quarter vs the quarter before it (sequential), when both are held
+        const qs = arr.filter((x) => /^Q[1-4] FY\d{4}$/.test(x.period)).sort((a, b) => periodRank(a.period) - periodRank(b.period));
+        if (qs.length >= 2) {
+          const [prevQ, lastQ] = qs.slice(-2);
+          if (Math.abs(periodRank(lastQ.period) - periodRank(prevQ.period) - 1) < 0.01 || periodRank(lastQ.period) - periodRank(prevQ.period) === 7)
+            lines.push(`- ${metric.replace(/_/g, ' ')} quarter-on-quarter [${unitLabel(lastQ.unit)}]: ${describe([prevQ, lastQ])}`);
+        }
         for (const p of ['Q1', 'Q2', 'Q3', 'Q4', 'H1', 'H2']) {
-          const s = series(new RegExp(`^${p} FY\d{4}$`));
-          if (s.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} ${p} year-on-year [${s[0].unit}]: ${describe(s)}`);
+          const s = series(new RegExp(`^${p} FY\\d{4}$`));
+          if (s.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} ${p} year-on-year [${unitLabel(s[0].unit)}]: ${describe(s)}`);
         }
       }
       if (lines.length) {
@@ -549,7 +562,7 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
 // ─── Live Web Context ─────────────────────────────────────────────────────────
 
 const WEB_TRIGGER =
-  /\b(latest|current(ly)?|today|now|recent(ly)?|news|update[sd]?|status|this (week|month|quarter|year)|price|share|stock|ipo|listing|listed|market|competitors?|rivals?|peers?|industry|sector|trend|regulat\w*|policy|budget|economy|inflation|diesel|fuel|rate|20(2[6-9]|3\d))\b/i;
+  /\b(latest|current(ly)?|today|now|recent(ly)?|news|update[sd]?|status|(this|last|past) (week|month|quarter|year|few (days|weeks|months))|lately|happening|developments?|price|share|stock|ipo|listing|listed|market|competitors?|rivals?|peers?|industry|sector|trend|regulat\w*|policy|budget|economy|inflation|diesel|fuel|rate|20(2[6-9]|3\d))\b/i;
 const COMPANY_TRIGGER = companyNamePattern();
 
 async function buildWebContext(query: string): Promise<{ context: string; citations: Citation[] } | null> {
@@ -572,7 +585,10 @@ async function buildWebContext(query: string): Promise<{ context: string; citati
   }));
   const sourceLines = citations.map((c) => `- ${c.text}: ${c.sourceId}`).join('\n');
   const context =
-    `\n\n### Live web results (searched ${today})\n${web.text}\n` +
+    `\n\n### Live web results (searched ${today})\n` +
+    `(Secondary to the Company Brain: for any period the Brain's Relevant Facts already cover, use the Brain figure ` +
+    `and do not quote a different web or aggregator figure. Use web figures only for newer periods or things the Brain lacks.)\n` +
+    `${web.text}\n` +
     (citations.length ? `Web sources:\n${sourceLines}` : '');
   return { context, citations };
 }
@@ -633,7 +649,9 @@ async function executeAgent(
     console.error(`Agent ${agentId} execution error:`, error);
     return {
       agentId,
-      content: `The ${config.name} encountered an error processing this request. Please try again.`,
+      content: /insufficient_quota|credit_balance_exhausted/.test(String(error))
+        ? `The ${config.name} could not answer: the OpenAI account behind this dashboard has run out of credits. Add credits at platform.openai.com → Settings → Billing, then ask again.`
+        : `The ${config.name} encountered an error processing this request. Please try again.`,
       citations: [],
       richBlocks: [],
       delegationLevel: 'L2',

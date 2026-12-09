@@ -72,12 +72,24 @@ async function upsert(table, rows, conflict = 'id') {
 
 async function embedAll(texts) {
   const out = [];
-  for (let i = 0; i < texts.length; i += 50) {
-    const res = await fetch('https://api.openai.com/v1/embeddings', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${OPENAI_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'text-embedding-3-small', input: texts.slice(i, i + 50) }),
-    });
+  const BATCH = 10;
+  for (let i = 0; i < texts.length; i += BATCH) {
+    let res;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        res = await fetch('https://api.openai.com/v1/embeddings', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${OPENAI_KEY}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'text-embedding-3-small', input: texts.slice(i, i + BATCH) }),
+        });
+      } catch (err) {
+        if (attempt === 4) throw err; // network error: retry
+        await new Promise((r) => setTimeout(r, 2000 * attempt));
+        continue;
+      }
+      if (res.ok || (res.status !== 429 && res.status < 500)) break;
+      await new Promise((r) => setTimeout(r, 2000 * attempt)); // back off and retry
+    }
     if (!res.ok) throw new Error(`OpenAI embeddings → ${res.status}: ${await res.text()}`);
     const json = await res.json();
     out.push(...json.data.map((d) => d.embedding));
