@@ -502,12 +502,20 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
         if (qs.length >= 2) {
           const [prevQ, lastQ] = qs.slice(-2);
           if (Math.abs(periodRank(lastQ.period) - periodRank(prevQ.period) - 1) < 0.01 || periodRank(lastQ.period) - periodRank(prevQ.period) === 7)
-            lines.push(`- ${metric.replace(/_/g, ' ')} quarter-on-quarter [${unitLabel(lastQ.unit)}]: ${describe([prevQ, lastQ])}`);
+            lines.push(`- ${metric.replace(/_/g, ' ')} LATEST QUARTER vs PREVIOUS QUARTER (quarter-on-quarter, "this quarter vs last quarter") [${unitLabel(lastQ.unit)}]: ${describe([prevQ, lastQ])}`);
         }
         for (const p of ['Q1', 'Q2', 'Q3', 'Q4', 'H1', 'H2']) {
           const s = series(new RegExp(`^${p} FY\\d{4}$`));
           if (s.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} ${p} year-on-year [${unitLabel(s[0].unit)}]: ${describe(s)}`);
         }
+      }
+      // Say plainly which quarter is "this quarter" and which is "last quarter"
+      const quarters = Array.from(new Set(brainResult.facts.map((f) => f.period).filter((p): p is string => !!p && /^Q[1-4] FY\d{4}$/.test(p))))
+        .sort((a, b) => periodRank(b) - periodRank(a));
+      if (quarters.length) {
+        const prevOf = (q: string) => { const n = +q[1], y = +q.slice(-4); return n === 1 ? `Q4 FY${y - 1}` : `Q${n - 1} FY${y}`; };
+        contextParts.unshift(`Latest reported quarter ("this quarter" / "latest quarter"): ${quarters[0]}. ` +
+          `"Last quarter" / "previous quarter" means ${prevOf(quarters[0])} — the quarter immediately before it, not the same quarter last year.\n`);
       }
       if (lines.length) {
         contextParts.push('\n### Computed changes (exact — use these, do not recalculate)');
