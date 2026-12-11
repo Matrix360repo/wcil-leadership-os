@@ -29,6 +29,8 @@ export async function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   url.pathname = '/login.html';
   url.search = '';
+  // Send the visitor back to the deck after the PIN, if that is what they opened.
+  if (pathname === '/deck' || pathname.startsWith('/deck/')) url.searchParams.set('next', '/deck');
   return NextResponse.redirect(url);
 }
 

@@ -52,7 +52,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at
     busy=true;btn.disabled=true;err.textContent='';
     fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:p}),credentials:'same-origin'})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,j:j}})})
-      .then(function(x){if(x.ok){location.replace('/')}else{err.textContent=(x.j&&x.j.error)||'Incorrect PIN. Try again.';boxes.forEach(function(b){b.value=''});boxes[0].focus()}})
+      .then(function(x){if(x.ok){var n=new URLSearchParams(location.search).get('next');location.replace(n==='/deck'?'/deck':'/')}else{err.textContent=(x.j&&x.j.error)||'Incorrect PIN. Try again.';boxes.forEach(function(b){b.value=''});boxes[0].focus()}})
       .catch(function(){err.textContent='Could not reach the server. Try again.'})
       .then(function(){busy=false;btn.disabled=false});
   }
