@@ -1969,9 +1969,9 @@ function renderEvidence(){
 const DEC_LEVEL={L0:'Board',L1:'CEO / CFO',L2:'Functional head',L3:'Routine'};
 const DEC_STATUS={proposed:'Proposed',approved:'Approved',in_progress:'In progress',done:'Done',deferred:'Deferred'};
 const cardDecisions=()=>DASH().decisions||[];
-function factText(s){return ixEsc(s).replace(/\{(F\d{2,})\}/g,(m,id)=>{const f=FACT[id];
+function factText(s){return ixEsc(s).replace(/\{([A-Z][\w-]*\d[\w-]*)\}/g,(m,id)=>{const f=FACT[id];
   return f?'<button class="prov-inline" onclick="event.stopPropagation();openFact(\''+id+'\')" title="'+ixAttr(id+' · '+periodLabel(f.period)+' · '+scopeLabel(f.scope)+' · '+basisLabel(f.claimType))+'">'+ixEsc(fmtFact(f,{short:1}))+'</button>':'<span class="ix-chip" title="This fact is not in the Company Brain">'+id+' not found</span>'})}
-function factPlain(s){return String(s||'').replace(/\{(F\d{2,})\}/g,(m,id)=>{const f=FACT[id];return f?fmtFact(f,{short:1})+' ('+id+')':id})}
+function factPlain(s){return String(s||'').replace(/\{([A-Z][\w-]*\d[\w-]*)\}/g,(m,id)=>{const f=FACT[id];return f?fmtFact(f,{short:1})+' ('+id+')':id})}
 function shortTitle(q){q=String(q||'').trim();return q.length>140?q.slice(0,137)+'…':q}
 function cardRecord(id){return decisions().find(d=>d.cardId===id)||null}
 function decisionCardHtml(c){
