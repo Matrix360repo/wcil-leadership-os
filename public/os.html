@@ -1350,8 +1350,6 @@ img,canvas,svg{max-width:100%}
     <div class="nav-item" data-page="competitors" onclick="showPage('competitors')"><span class="nav-icon">🎯</span>Competitors</div>
     <div class="sidebar-section">Enterprise</div>
     <div class="nav-item" data-page="departments" onclick="showPage('departments')"><span class="nav-icon">🏢</span>Departments</div>
-    <div class="nav-item" data-page="jobs" onclick="showPage('jobs')"><span class="nav-icon">⚙️</span>Automation &amp; Jobs</div>
-    <div class="nav-item" data-page="integrations" onclick="showPage('integrations')"><span class="nav-icon">🔌</span>Integrations</div>
     <div class="sidebar-section">AI</div>
     <div class="nav-item" data-page="ask" onclick="showPage('ask')"><span class="nav-icon">🧠</span>Ask the Company Brain</div>
   </div>
@@ -1385,7 +1383,7 @@ img,canvas,svg{max-width:100%}
     <!-- ══════════ LEADER ══════════ -->
     <div class="page" id="page-leader">
       <div class="page-heading" id="leader-heading">Leader profile</div>
-      <div class="page-sub">Public-record profile from the executive research pack. No psychological profiling or invented scores — leadership signals below are interpretations of public statements, each with its source.</div>
+      <div class="page-sub">Public-record profile from the executive research pack. Leadership signals below are interpretations of public statements, each with its source.</div>
       <div id="leader-body"></div>
     </div>
 
@@ -1780,7 +1778,7 @@ function svgStack(title,metrics,periods){
   if(!rows.length)return '<div class="ix-panel-title">'+ixEsc(title)+'</div>'+ixEmpty('No matching periods in the Company Brain yet.');
   const W=600,rh=34,H=rows.length*(rh+16)+30,L=110;
   let g='';rows.forEach((r,i)=>{const tot=r.parts.reduce((s,f)=>s+f.value,0);let x=L;const y=10+i*(rh+16);
-    g+='<text class="l" text-anchor="end" x="'+(L-8)+'" y="'+(y+rh/2+4)+'">'+ixEsc(periodLabel(r.p))+'</text>';
+    g+='<text class="l" style="text-anchor:end" x="'+(L-8)+'" y="'+(y+rh/2+4)+'">'+ixEsc(periodLabel(r.p))+'</text>';
     r.parts.forEach((f,j)=>{const w=(W-L-10)*f.value/tot;g+='<g class="seg s'+j+'" onclick="openFact(\''+ixAttr(f.id)+'\')"><title>'+ixAttr(label(f.metric)+': '+fmtFact(f)+' ('+f.id+')')+'</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+rh+'" rx="3"/>'+
       (w>70?'<text class="sv" x="'+(x+w/2)+'" y="'+(y+rh/2+4)+'">'+Math.round(f.value/tot*100)+'% · '+Math.round(f.value).toLocaleString('en-IN')+'</text>':'')+'</g>';x+=w})});
   return '<div class="ix-panel-title">'+ixEsc(title)+'</div><svg class="os-chart" viewBox="0 0 '+W+' '+H+'">'+g+'</svg><div class="os-legend">'+metrics.map((m,j)=>'<span class="lg s'+j+'"></span>'+ixEsc(label(m))).join(' &nbsp; ')+'</div>'}
@@ -1864,10 +1862,9 @@ function renderLeader(){
     '<div class="ix-panel"><div class="ix-panel-title">Background</div><div class="ix-sub">Education</div>'+list(p.education)+'<div class="ix-sub">Experience</div><div class="ix-card-text">'+ixEsc(p.experience||'Not recorded')+'</div>'+
     '<div class="ix-sub">Industry roles</div>'+list(p.industry_roles)+'<div class="ix-sub">Recognition</div>'+list(p.recognition)+'</div></div>'+
     (own.length?'<div class="ix-section-title">Ownership</div>'+metricTable(own.map(f=>f.metric)):'')+
-    '<div class="ix-section-title">Leadership signals from public statements</div><div class="os-note">Interpretations of what the leader has said publicly, with the source for each. They are not a personality or capability assessment.</div>'+
+    '<div class="ix-section-title">Leadership signals from public statements</div><div class="os-note">Interpretations of what the leader has said publicly, with the source for each.</div>'+
     '<div class="ix-grid">'+(insights('leadership_signal').map(i=>insightCard(i)).join('')||ixEmpty('None recorded.'))+'</div>'+
-    '<div class="ix-section-title">Timeline</div><div class="ix-panel"><div class="ix-timeline">'+evs.map(e=>'<div class="ix-tl-item"><div class="ix-tl-date">'+ixEsc(ixDate(e.date))+'</div><div class="ix-tl-body"><div class="ix-card-text">'+ixEsc(e.description||e.name)+'</div>'+srcChip(e.source)+'</div></div>').join('')+'</div></div>'+
-    '<div class="ix-section-title">Research limitations</div><div class="ix-grid">'+(insights('research_limitation').map(i=>insightCard(i)).join('')||ixEmpty('None recorded.'))+'</div>';
+    '<div class="ix-section-title">Timeline</div><div class="ix-panel"><div class="ix-timeline">'+evs.map(e=>'<div class="ix-tl-item"><div class="ix-tl-date">'+ixEsc(ixDate(e.date))+'</div><div class="ix-tl-body"><div class="ix-card-text">'+ixEsc(e.description||e.name)+'</div>'+srcChip(e.source)+'</div></div>').join('')+'</div></div>';
 }
 
 function renderFinance(){

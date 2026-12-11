@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Western Carriers · Leadership OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--navy-mid:#112236;--navy-light:#1A3050;--gold:#FFB800;--gold-light:#FFD050;--border:rgba(255,255,255,0.12);--text-1:#E8EFF8;--text-2:#9FB3C8;--red:#FF6B6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 30% 20%,#13294a 0,var(--navy) 60%);color:var(--text-1);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:var(--navy-mid);border:1px solid var(--border);border-radius:20px;padding:44px 36px;width:100%;max-width:420px;box-shadow:0 32px 80px rgba(0,0,0,.6);text-align:center}
+.login-logo{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+.login-title{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--text-2);margin-bottom:32px}
+.pin-row{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
+.pin-dot{width:46px;height:54px;border:2px solid var(--border);border-radius:12px;background:var(--navy-light);color:var(--text-1);font-size:22px;text-align:center;outline:none;transition:border-color .2s}
+.pin-dot:focus{border-color:var(--gold)}
+.login-err{color:var(--red);font-size:13px;min-height:18px;margin-bottom:12px}
+.login-btn{width:100%;padding:14px;background:var(--gold);color:var(--navy);font-size:15px;font-weight:800;border:none;border-radius:12px;cursor:pointer;letter-spacing:.5px}
+.login-btn:hover{background:var(--gold-light)}
+.login-btn:disabled{opacity:.6;cursor:wait}
+.login-foot{margin-top:22px;font-size:11px;color:var(--text-2)}
+@media (max-width:380px){.pin-dot{width:40px;height:50px}.pin-row{gap:7px}}
+</style>
+</head>
+<body>
+<form class="login-box" id="f" autocomplete="off">
+  <div class="login-logo">Matrix360 · Leadership OS</div>
+  <div class="login-title">Western Carriers</div>
+  <div class="login-sub">Enter your 6-digit PIN</div>
+  <div class="pin-row" id="row"></div>
+  <div class="login-err" id="err" role="alert"></div>
+  <button class="login-btn" id="btn" type="submit">Open dashboard</button>
+  <div class="login-foot">Prepared by Matrix360 Consulting</div>
+</form>
+<script>
+(function(){
+  var N=6,row=document.getElementById('row'),boxes=[];
+  for(var i=0;i<N;i++){var b=document.createElement('input');b.className='pin-dot';b.type='password';b.inputMode='numeric';b.maxLength=1;b.setAttribute('aria-label','PIN digit '+(i+1));row.appendChild(b);boxes.push(b)}
+  function pin(){return boxes.map(function(b){return b.value}).join('')}
+  boxes.forEach(function(b,i){
+    b.addEventListener('input',function(){b.value=b.value.replace(/\D/g,'').slice(-1);if(b.value&&i<N-1)boxes[i+1].focus();if(pin().length===N)submit()});
+    b.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!b.value&&i>0){boxes[i-1].focus();boxes[i-1].value=''}});
+    b.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,N);if(!t)return;e.preventDefault();t.split('').forEach(function(c,k){boxes[k].value=c});if(t.length===N)submit();else boxes[t.length].focus()});
+  });
+  var busy=false;
+  function submit(){
+    if(busy)return;var p=pin();var err=document.getElementById('err'),btn=document.getElementById('btn');
+    if(p.length!==N){err.textContent='Enter all 6 digits.';return}
+    busy=true;btn.disabled=true;err.textContent='';
+    fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:p}),credentials:'same-origin'})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,j:j}})})
+      .then(function(x){if(x.ok){location.replace('/')}else{err.textContent=(x.j&&x.j.error)||'Incorrect PIN. Try again.';boxes.forEach(function(b){b.value=''});boxes[0].focus()}})
+      .catch(function(){err.textContent='Could not reach the server. Try again.'})
+      .then(function(){busy=false;btn.disabled=false});
+  }
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();submit()});
+  boxes[0].focus();
+})();
+</script>
+</body>
+</html>
