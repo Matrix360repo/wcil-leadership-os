@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerClient } from '@/lib/db/client';
 import { hasDatabase } from '@/lib/brain/local';
-import { companyId, publicCompanyConfig } from '@/lib/company';
+import { companyId, isShownFact, publicCompanyConfig } from '@/lib/company';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,7 +38,7 @@ export async function GET() {
       return s ? { id: s.id, title: s.title, url: s.url || null, type: s.source_type, date: s.filing_date || s.period_covered || null } : id ? { id, title: id, url: null } : null;
     };
 
-    const factRows = facts.map((f) => ({
+    const factRows = facts.filter(isShownFact).map((f) => ({
       id: f.id,
       metric: f.metric,
       value: f.value == null ? null : Number(f.value),

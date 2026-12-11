@@ -44,6 +44,16 @@ export interface CompanyConfig {
 
 export const company = raw as unknown as CompanyConfig;
 
+// Facts listed in dashboard.hiddenFacts are kept out of every dashboard view
+// and every AI answer (for example a calculated figure that mixes reporting
+// scopes). They stay in Supabase; removing the entry from the config shows them again.
+const HIDDEN_FACT_IDS = new Set(
+  (((company as unknown as { dashboard?: { hiddenFacts?: { id: string }[] } }).dashboard?.hiddenFacts) ?? []).map((f) => f.id)
+);
+export function isShownFact(row: { id?: unknown } | null | undefined): boolean {
+  return !row || !HIDDEN_FACT_IDS.has(String(row.id ?? ''));
+}
+
 /** Company ID: the environment may override (e.g. staging), the config is the default. */
 export function companyId(): string {
   return process.env.NEXT_PUBLIC_COMPANY_ID || process.env.COMPANY_ID || company.id;

@@ -540,6 +540,12 @@
         "label": "Fact-check",
         "q": "Check these notes against the Company Brain: which statements are supported, contradicted or unsupported by the facts?"
       }
+    ],
+    "hiddenFacts": [
+      {
+        "id": "W-receivable_days-FY2026",
+        "reason": "Calculated by dividing standalone trade receivables (F022) by consolidated revenue (F007), so it mixes reporting scopes, and it is not a company-published figure. The latest published receivable days is 131 (FY2025 standalone, F031)."
+      }
     ]
   },
   "departments": [

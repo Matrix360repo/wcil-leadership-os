@@ -5,7 +5,7 @@
 // ============================================================
 import { db, companyId, getCompanyProfile, llmJSON, todayIST } from './core';
 import { listCompetitors } from './competitors';
-import { company } from '@/lib/company';
+import { company, isShownFact } from '@/lib/company';
 
 // Headline metrics for the briefing context: the configured home tiles + tracked metrics
 const briefingMetrics = () =>
@@ -24,7 +24,7 @@ async function kpiLines(): Promise<string> {
     .in('metric', briefingMetrics()).eq('company_id', companyId())
     .order('period_end', { ascending: false, nullsFirst: false });
   const seen = new Set<string>();
-  return (data ?? []).filter((f) => f.value != null && !seen.has(f.metric) && seen.add(f.metric))
+  return (data ?? []).filter((f) => f.value != null && isShownFact(f) && !seen.has(f.metric) && seen.add(f.metric))
     .map((f) => `${f.metric}=${f.value} ${f.unit} (${f.period}, ${(f.raw as { scope?: string } | null)?.scope ?? 'scope n/a'}, fact ${f.id})`).join('; ');
 }
 

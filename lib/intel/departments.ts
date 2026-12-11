@@ -5,7 +5,7 @@
 // Override per company in system_config key "departments:<companyId>".
 // ============================================================
 import { db, companyId } from './core';
-import { company } from '@/lib/company';
+import { company, isShownFact } from '@/lib/company';
 
 export interface DeptKpi { metric: string; label: string; format: 'inr' | 'cr' | 'pct' | 'int' | 'days' | 'sqft' | 'x' | 'tco2' | 'teu' | 'years' }
 export interface Department {
@@ -47,7 +47,7 @@ export async function departmentView(id: string) {
   const needs = new Set(base);
   dept.kpis.forEach((x) => DERIVED[x.metric]?.inputs.forEach((m) => needs.add(m)));
   const { data } = await db().from('facts').select('id,metric,period,value,unit,source_id,source_ref,raw,verification_status').in('metric', Array.from(needs)).eq('company_id', companyId());
-  const rows = data ?? [];
+  const rows = (data ?? []).filter(isShownFact);
   const get = (m: string, p: string) => rows.find((r) => r.metric === m && r.period === p)?.value as number | undefined;
   const kpis = dept.kpis.map((kp) => {
     let series: { period: string; value: number; unit?: string; scope?: string; factId?: string; sourceId?: string; sourceRef?: string | null; url?: string | null; web?: boolean }[];

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getServerClient } from '@/lib/db/client';
-import { companyId } from '@/lib/company';
+import { companyId, isShownFact } from '@/lib/company';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -18,7 +18,7 @@ export async function GET() {
 
     const facts: Record<string, Record<string, { id: string; value: number; unit: string | null; scope: string | null; sourceId: string | null; locator: string | null; url: string | null; web: boolean }>> = {};
     for (const row of data ?? []) {
-      if (row.value === null || row.value === undefined || !row.period) continue;
+      if (row.value === null || row.value === undefined || !row.period || !isShownFact(row)) continue;
       (facts[row.metric] ??= {})[row.period] = {
         id: row.id,
         value: Number(row.value),

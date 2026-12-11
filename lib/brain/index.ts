@@ -6,7 +6,7 @@
 // Conflicting sources are shown side by side, never silently resolved.
 
 import { getServerClient } from '@/lib/db/client';
-import { companyStopwords } from '@/lib/company';
+import { companyStopwords, isShownFact } from '@/lib/company';
 import companyConfig from '@/config/company.json';
 import { hasDatabase } from '@/lib/brain/local';
 import type {
@@ -169,7 +169,7 @@ export async function searchFacts(
   const { data, error } = await q.limit(keywords.length > 0 ? 200 : limit);
   if (error) throw new Error(`Facts search error: ${error.message}`);
 
-  const facts = mapRows<BrainFact>(data);
+  const facts = mapRows<BrainFact>(data).filter(isShownFact);
   if (keywords.length === 0) return facts.sort((a, b) => periodRank(b.period) - periodRank(a.period)).slice(0, limit);
 
   // Rank: more keyword hits in the metric name first, then requested period, then most recent
@@ -191,7 +191,7 @@ export async function searchFacts(
   if (!metricOrder.length) {
     // Nothing matched a metric name (e.g. "how is the company doing?"): give the headline metrics, every period
     const { data: head } = await db.from('facts').select('*').in('metric', HEADLINE_METRICS);
-    return mapRows<BrainFact>(head ?? [])
+    return mapRows<BrainFact>(head ?? []).filter(isShownFact)
       .sort((a, b) => HEADLINE_METRICS.indexOf(a.metric) - HEADLINE_METRICS.indexOf(b.metric) || periodRank(b.period) - periodRank(a.period))
       .slice(0, Math.max(limit, 40));
   }
@@ -411,11 +411,11 @@ export async function getFinancialMetric(
 
   const { data, error } = await q
     .order('period', { ascending: false })
-    .limit(1)
-    .single();
+    .limit(10);
 
-  if (error) return null;
-  return toCamel<BrainFact>(data as Record<string, unknown>);
+  if (error || !data) return null;
+  const row = (data as Record<string, unknown>[]).find((r) => isShownFact(r as { id?: unknown }));
+  return row ? toCamel<BrainFact>(row) : null;
 }
 
 // ─── pgvector SQL function (applied via migration) ────────────
