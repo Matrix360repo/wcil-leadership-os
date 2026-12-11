@@ -6,7 +6,7 @@
 // Conflicting sources are shown side by side, never silently resolved.
 
 import { getServerClient } from '@/lib/db/client';
-import { companyStopwords, isShownFact } from '@/lib/company';
+import { companyStopwords, isShownFact, isShownGap } from '@/lib/company';
 import companyConfig from '@/config/company.json';
 import { hasDatabase } from '@/lib/brain/local';
 import type {
@@ -311,7 +311,7 @@ export async function getGaps(priority?: string): Promise<BrainGap[]> {
 
   const { data, error } = await q.order('priority');
   if (error) throw new Error(`Gaps fetch error: ${error.message}`);
-  return mapRows<BrainGap>(data);
+  return mapRows<BrainGap>(data).filter((g) => isShownGap(g as unknown as { id?: unknown; gap_id?: unknown }));
 }
 
 // ─── Scenarios retrieval ──────────────────────────────────────

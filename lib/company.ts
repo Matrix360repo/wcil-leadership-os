@@ -54,6 +54,17 @@ export function isShownFact(row: { id?: unknown } | null | undefined): boolean {
   return !row || !HIDDEN_FACT_IDS.has(String(row.id ?? ''));
 }
 
+// Gaps listed in dashboard.hiddenGaps are internal research notes (not about
+// the company itself). They stay in Supabase but are kept off the dashboard
+// and out of AI context; removing the entry from the config shows them again.
+const HIDDEN_GAP_IDS = new Set(
+  (((company as unknown as { dashboard?: { hiddenGaps?: { id: string }[] } }).dashboard?.hiddenGaps) ?? []).map((g) => g.id)
+);
+export function isShownGap(row: { id?: unknown; gap_id?: unknown } | null | undefined): boolean {
+  if (!row) return true;
+  return !HIDDEN_GAP_IDS.has(String(row.id ?? '')) && !HIDDEN_GAP_IDS.has(String(row.gap_id ?? ''));
+}
+
 /** Company ID: the environment may override (e.g. staging), the config is the default. */
 export function companyId(): string {
   return process.env.NEXT_PUBLIC_COMPANY_ID || process.env.COMPANY_ID || company.id;
@@ -91,7 +102,10 @@ export function primaryDomainPattern(): RegExp {
 export function publicCompanyConfig() {
   const { id, legalName, shortName, abbreviation, cin, listing, website, registeredOffice, headquarters, industry,
     country, currency, displayUnit, leader, consultancy, dashboard, departments, metricLabels, executiveResearch } = company;
+  // hiddenFacts / hiddenGaps are server-side filters; keep their notes out of the browser.
+  const { hiddenFacts: _hf, hiddenGaps: _hg, ...publicDashboard } = (dashboard ?? {}) as Record<string, unknown>;
+  void _hf; void _hg;
   return { id: companyId(), configId: id, legalName, shortName, abbreviation, cin, listing, website, registeredOffice,
-    headquarters, industry, country, currency, displayUnit, leader, consultancy, dashboard, departments, metricLabels,
+    headquarters, industry, country, currency, displayUnit, leader, consultancy, dashboard: publicDashboard, departments, metricLabels,
     executiveResearchSourceId: executiveResearch?.sourceId ?? null };
 }

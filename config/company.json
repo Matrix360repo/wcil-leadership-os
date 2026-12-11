@@ -546,6 +546,16 @@
         "id": "W-receivable_days-FY2026",
         "reason": "Calculated by dividing standalone trade receivables (F022) by consolidated revenue (F007), so it mixes reporting scopes, and it is not a company-published figure. The latest published receivable days is 131 (FY2025 standalone, F031)."
       }
+    ],
+    "hiddenGaps": [
+      {
+        "id": "G14",
+        "reason": "Internal research note that names another Matrix360 client; not about Western Carriers."
+      },
+      {
+        "id": "G12",
+        "reason": "Internal research housekeeping note about an earlier workbook; not about Western Carriers."
+      }
     ]
   },
   "departments": [

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerClient } from '@/lib/db/client';
 import { hasDatabase } from '@/lib/brain/local';
-import { companyId, isShownFact, publicCompanyConfig } from '@/lib/company';
+import { companyId, isShownFact, isShownGap, publicCompanyConfig } from '@/lib/company';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,7 +28,7 @@ export async function GET() {
       all('passages', 'id,source_id,passage_type,page_ref,section_ref,tags,raw'),
       all('entities'),
       all('events', 'id,event_name,event_type,event_date,description,impact,source_id,raw,created_at'),
-      all('gaps'),
+      all('gaps').then((rows) => rows.filter((g) => isShownGap(g as { id?: unknown }))),
       all('scenarios'),
     ]);
 
