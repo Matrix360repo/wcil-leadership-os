@@ -324,6 +324,222 @@
       "contingent_income_tax",
       "contingent_gst",
       "ipo_capex_unutilised"
+    ],
+    "decisions": [
+      {
+        "id": "DC-MARGIN",
+        "title": "Commit to an EBITDA margin recovery plan",
+        "level": "L1",
+        "owner": "CEO & CFO",
+        "status": "crit",
+        "statusLabel": "Margin falling",
+        "context": "Consolidated EBITDA margin has fallen from {F003} in FY2024 to {F006} in FY2025 and {F009} in FY2026. It was {F012} in H1 FY2027, with {F015} in Q2 FY2027.",
+        "question": "Which levers does the leadership commit to for FY2027: pricing and contract terms, mix towards higher-margin services, or cost?",
+        "facts": [
+          "F003",
+          "F009",
+          "F012",
+          "F015"
+        ],
+        "kpi": "EBITDA margin, consolidated, every quarter",
+        "aiPrompt": "Explain why consolidated EBITDA margin fell from FY2024 to FY2026 using only the Company Brain, then set out the realistic levers to recover it in FY2027, with the evidence for each and what the leadership would need to decide."
+      },
+      {
+        "id": "DC-COLLECT",
+        "title": "Approve a collections drive to bring receivable days to target",
+        "level": "L1",
+        "owner": "CFO",
+        "status": "warn",
+        "statusLabel": "Above target",
+        "context": "Standalone receivable days were {F031} in FY2025, up from {F030} in FY2024. Management's stated objective is {F032}, and then {F033}. Standalone trade receivables were {F023} at H1 FY2027.",
+        "question": "Approve a collections drive on the largest debtors, and set how fast receivable days should come down.",
+        "facts": [
+          "F030",
+          "F031",
+          "F032",
+          "F033",
+          "F023"
+        ],
+        "kpi": "Receivable days, standalone, every half-year",
+        "link": {
+          "page": "finance",
+          "label": "Open the cash what-if"
+        },
+        "aiPrompt": "Using only the Company Brain, how far are receivable days from management's objective, what cash could faster collections release, and what would a collections drive on the largest debtors need to decide? Show the calculation basis and the scope of each figure."
+      },
+      {
+        "id": "DC-CAPEX",
+        "title": "Decide how to deploy the unutilised IPO capex",
+        "level": "L0",
+        "owner": "Board",
+        "status": "warn",
+        "statusLabel": "Behind plan",
+        "context": "Of the {F037} IPO capex object, {F038} had been used and {F039} was unutilised as at 30 September 2026. Management's capex plan for FY2027 is {F040}.",
+        "question": "Keep the current deployment plan and timeline, or re-phase it. A change to the stated objects of the issue is a board matter.",
+        "facts": [
+          "F037",
+          "F038",
+          "F039",
+          "F040"
+        ],
+        "kpi": "IPO capex used against the object, every quarter",
+        "aiPrompt": "Using only the Company Brain, summarise how much IPO capex has been used and how much is unutilised, why deployment has been slower than planned, and what the board would need to weigh in deciding whether to keep or re-phase the plan."
+      }
+    ],
+    "pageChats": {
+      "home": {
+        "title": "Command Centre AI",
+        "prompts": [
+          {
+            "label": "Top 3 priorities",
+            "q": "From the Company Brain, what are the three most important things for the leadership to act on this quarter, and the evidence for each?"
+          },
+          {
+            "label": "Week ahead",
+            "q": "Summarise what the leadership should watch in the week ahead: open decisions, recent management commentary and the latest news, each with its source."
+          },
+          {
+            "label": "What changed",
+            "q": "What has changed in the latest reported period compared with the same period a year earlier, on the same reporting scope?"
+          }
+        ]
+      },
+      "leader": {
+        "title": "Leadership AI",
+        "prompts": [
+          {
+            "label": "Public priorities",
+            "q": "Based on public statements in the Company Brain, what has the leader said are the company's priorities, with sources and dates?"
+          },
+          {
+            "label": "Said vs delivered",
+            "q": "Compare what management said it would do in earlier calls with what the reported figures show since, citing both."
+          }
+        ]
+      },
+      "finance": {
+        "title": "Finance AI",
+        "prompts": [
+          {
+            "label": "Margin bridge",
+            "q": "Explain the change in consolidated EBITDA margin from FY2024 to the latest period, using only the Company Brain."
+          },
+          {
+            "label": "Cash and working capital",
+            "q": "How have receivables, borrowings and operating cash flow moved over the last reported periods, and what does that mean for cash? State the scope of each figure."
+          },
+          {
+            "label": "IPO capex status",
+            "q": "How much of the IPO capex has been used and how much is unutilised, and what has management said about the timing?"
+          }
+        ]
+      },
+      "operations": {
+        "title": "Operations AI",
+        "prompts": [
+          {
+            "label": "Throughput trend",
+            "q": "How has container throughput moved over the reported periods, and what explains it?"
+          },
+          {
+            "label": "Terminals and assets",
+            "q": "What is the status of the company's terminals and infrastructure projects according to the Company Brain?"
+          },
+          {
+            "label": "Operating risks",
+            "q": "What are the main operating risks visible in the Company Brain, and which figures show them?"
+          }
+        ]
+      },
+      "commercial": {
+        "title": "Customers & People AI",
+        "prompts": [
+          {
+            "label": "Customer base",
+            "q": "How concentrated and how loyal is the customer base, according to the Company Brain?"
+          },
+          {
+            "label": "People and ownership",
+            "q": "Summarise the workforce and shareholding figures, and anything the leadership should note."
+          }
+        ]
+      },
+      "strategy": {
+        "title": "Strategy AI",
+        "prompts": [
+          {
+            "label": "Compare scenarios",
+            "q": "Compare the FY2030 scenarios and the assumptions behind each."
+          },
+          {
+            "label": "Biggest strategic choice",
+            "q": "What is the single biggest strategic choice facing the leadership, and what evidence supports each side?"
+          },
+          {
+            "label": "What would change the view",
+            "q": "Which reported figures, if they moved, would most change the strategic outlook?"
+          }
+        ]
+      },
+      "risk": {
+        "title": "Risk & Governance AI",
+        "prompts": [
+          {
+            "label": "Top risks",
+            "q": "What are the top risks for the company according to the Company Brain, and how material is each?"
+          },
+          {
+            "label": "Before the board relies",
+            "q": "What are the open data gaps and cautions the board should know before relying on these figures?"
+          },
+          {
+            "label": "Contingent liabilities",
+            "q": "Summarise the contingent liabilities and any governance signals, with sources."
+          }
+        ]
+      }
+    },
+    "decisionRoom": {
+      "prompts": [
+        {
+          "label": "Ready for sign-off",
+          "q": "Of the open strategic decisions (EBITDA margin recovery, collections drive on receivable days, and deployment of the unutilised IPO capex), which are ready for sign-off now, and what evidence is still missing for each?"
+        },
+        {
+          "label": "Cross-domain outlook",
+          "q": "Synthesise the outlook across finance, operations, customers and risk in five lines, citing the key figures and their scope."
+        },
+        {
+          "label": "Board or CEO",
+          "q": "For each open strategic decision, should it be taken by the board or by the CEO and CFO, and why?"
+        },
+        {
+          "label": "What would change our view",
+          "q": "For each open strategic decision, what new figure or event would change the recommendation?"
+        }
+      ]
+    },
+    "notesActions": [
+      {
+        "label": "Extract actions",
+        "q": "List every action in these notes as a table with owner, due date if stated, and the KPI to monitor."
+      },
+      {
+        "label": "Pending decisions",
+        "q": "Which decisions in these notes are still pending, who should take each, and what evidence from the Company Brain bears on it?"
+      },
+      {
+        "label": "Risk summary",
+        "q": "Summarise the risks raised in these notes and check each against the Company Brain."
+      },
+      {
+        "label": "Board briefing",
+        "q": "Turn these notes into a short board briefing: context, decisions needed, and the supporting figures with their sources."
+      },
+      {
+        "label": "Fact-check",
+        "q": "Check these notes against the Company Brain: which statements are supported, contradicted or unsupported by the facts?"
+      }
     ]
   },
   "departments": [

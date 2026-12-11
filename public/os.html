@@ -1289,6 +1289,21 @@ img,canvas,svg{max-width:100%}
   .os-chart text{font-size:15px}
   #ask-suggest .qa-btn{text-align:left}
 }
+/* ── Decision layer (decision cards, page AI, Decision Room, log, notes) ── */
+.prov-inline{font:inherit;font-weight:700;color:var(--text-1);background:rgba(255,184,0,.12);border:0;border-bottom:1px dashed var(--gold);border-radius:4px;padding:0 4px;cursor:pointer}
+.prov-inline:hover{background:rgba(255,184,0,.22)}
+.decision-q{font-size:14px;color:var(--text-1);font-weight:600;line-height:1.55;margin:0 0 12px}
+.decision-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.decision-chev{color:var(--text-3);font-size:14px;transition:transform .2s;flex-shrink:0;margin-top:4px}
+.decision-card.open .decision-chev{transform:rotate(90deg)}
+.dec-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:4px 0 16px}
+.dec-stat{background:var(--chat-ai-bg);border:1px solid var(--chat-ai-border);border-radius:14px;padding:12px 14px}
+.dec-stat b{display:block;font-size:24px;color:var(--text-1);font-family:var(--font-display)}
+.dec-stat span{font-size:11.5px;color:var(--text-3);letter-spacing:.04em;text-transform:uppercase}
+.dec-status-sel{font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--navy-light);color:var(--text-1)}
+.notes-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.page-chat{margin-top:22px}
+.chat-log-btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1316,6 +1331,7 @@ img,canvas,svg{max-width:100%}
   <div class="sidebar" id="sideNav">
     <div class="sidebar-section">Overview</div>
     <div class="nav-item active" data-page="home" onclick="showPage('home')"><span class="nav-icon">🏛️</span>Command Centre</div>
+    <div class="nav-item" data-page="decisionroom" onclick="showPage('decisionroom')"><span class="nav-icon">⚖️</span>Decision Room</div>
     <div class="nav-item" data-page="leader" onclick="showPage('leader')"><span class="nav-icon">👤</span><span data-bind="leaderShort">Leader</span>&nbsp;profile</div>
     <div class="sidebar-section">Performance</div>
     <div class="nav-item" data-page="finance" onclick="showPage('finance')"><span class="nav-icon">💹</span>Finance &amp; Capital</div>
@@ -1327,7 +1343,7 @@ img,canvas,svg{max-width:100%}
     <div class="sidebar-section">Records</div>
     <div class="nav-item" data-page="evidence" onclick="showPage('evidence')"><span class="nav-icon">🔬</span>Evidence Explorer</div>
     <div class="nav-item" data-page="decisions" onclick="showPage('decisions')"><span class="nav-icon">📋</span>Decision Log</div>
-    <div class="nav-item" data-page="notes" onclick="showPage('notes')"><span class="nav-icon">📝</span>Notes</div>
+    <div class="nav-item" data-page="notes" onclick="showPage('notes')"><span class="nav-icon">📝</span><span data-bind="leaderShort">Leader</span>&nbsp;notes</div>
     <div class="sidebar-section">Market Intelligence</div>
     <div class="nav-item" data-page="briefing" onclick="showPage('briefing')"><span class="nav-icon">🗞️</span>Daily Briefing</div>
     <div class="nav-item" data-page="news" onclick="showPage('news')"><span class="nav-icon">📰</span>Industry News</div>
@@ -1351,6 +1367,9 @@ img,canvas,svg{max-width:100%}
       <div id="home-hero"></div>
       <div class="metric-grid" id="home-tiles"></div>
       <div class="os-note">Every figure is read live from the Company Brain. Tap any figure to see its fact ID, period, reporting scope, basis and source. Growth is only computed between figures with the same reporting scope.</div>
+      <div class="ix-section-title">Active strategic decisions</div>
+      <div class="os-note" style="margin-top:-4px">Each decision is built from the Company Brain. Tap a highlighted figure to see its source. Tap a card to open it.</div>
+      <div id="home-decisions"></div>
       <div class="os-grid2">
         <div class="ix-panel" id="home-chart-1"></div>
         <div class="ix-panel" id="home-chart-2"></div>
@@ -1457,10 +1476,29 @@ img,canvas,svg{max-width:100%}
       <div id="ev-body"></div>
     </div>
 
+    <!-- ══════════ DECISION ROOM ══════════ -->
+    <div class="page" id="page-decisionroom">
+      <div class="page-heading">Decision Room</div>
+      <div class="page-sub">Open strategic decisions in one place, with an AI that reads across finance, operations, customers and risk. Every answer cites the Company Brain.</div>
+      <div class="dec-stats" id="dr-stats"></div>
+      <div id="dr-decisions"></div>
+      <div class="chat-panel" style="margin-top:18px">
+        <div class="chat-panel-title">⚖️ Decision Room AI · cross-domain synthesis</div>
+        <div class="quick-actions" id="dr-prompts"></div>
+        <div class="chat-area" id="chat-dr"></div>
+        <div class="input-row"><input class="ai-input" id="dr-input" placeholder="Ask about any open decision…" onkeydown="if(event.key==='Enter')drAsk()"><button class="send-btn" onclick="drAsk()">Send</button></div>
+        <div class="modal-actions"><button class="modal-action-btn" onclick="logLastExchange('chat-dr')">📋 Log last answer to the Decision Log</button></div>
+      </div>
+    </div>
+
     <!-- ══════════ DECISION LOG ══════════ -->
     <div class="page" id="page-decisions">
       <div class="page-heading">Decision Log</div>
       <div class="page-sub">Decisions you record here are saved in this browser only until a shared store is connected.</div>
+      <div class="dec-stats" id="dec-stats"></div>
+      <div class="ix-section-title">Awaiting decision</div>
+      <div id="dec-open"></div>
+      <div class="ix-section-title">Record a decision</div>
       <div class="chat-panel">
         <div class="chat-panel-title">Record a decision</div>
         <div class="os-form">
@@ -1470,25 +1508,36 @@ img,canvas,svg{max-width:100%}
             <select id="dec-level"><option value="L0">L0 · Board</option><option value="L1" selected>L1 · CEO / CFO</option><option value="L2">L2 · Functional head</option><option value="L3">L3 · Routine</option></select>
             <input class="ai-input" id="dec-owner" placeholder="Owner">
             <input class="ai-input" id="dec-kpi" placeholder="Monitoring KPI">
+            <select id="dec-status"><option value="proposed">Proposed</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="done">Done</option><option value="deferred">Deferred</option></select>
             <button class="send-btn" onclick="addDecision()">Record</button>
           </div>
         </div>
       </div>
+      <div class="ix-section-title">Recorded decisions</div>
       <div id="dec-list"></div>
     </div>
 
     <!-- ══════════ NOTES ══════════ -->
     <div class="page" id="page-notes">
-      <div class="page-heading">Notes</div>
-      <div class="page-sub">Private working notes, saved in this browser.</div>
-      <textarea class="notes-area" id="notes-area" oninput="saveNotes(this.value)" placeholder="Write notes…"></textarea>
+      <div class="page-heading"><span data-bind="leaderShort">Leader</span>&nbsp;notes</div>
+      <div class="page-sub">Private working notes, saved in this browser. Tag a line so the AI can sort it: actions, decisions, risks, follow-ups and board items.</div>
+      <div class="notes-tags">
+        <button class="note-tag-btn" onclick="appendNote('[ACTION] ')">+ Action</button>
+        <button class="note-tag-btn" onclick="appendNote('[DECISION] ')">+ Decision</button>
+        <button class="note-tag-btn" onclick="appendNote('[RISK] ')">+ Risk</button>
+        <button class="note-tag-btn" onclick="appendNote('[FOLLOW-UP] ')">+ Follow-up</button>
+        <button class="note-tag-btn" onclick="appendNote('[BOARD] ')">+ Board</button>
+      </div>
+      <textarea class="notes-area" id="notes-area" oninput="saveNotes(this.value)" placeholder="Example:
+[ACTION] CFO to list the 20 largest debtors with ageing by next Friday
+[DECISION] Pricing review for loss-making contracts, owner CEO
+[RISK] Kolkata terminal timeline
+[BOARD] IPO capex deployment update for the next meeting"></textarea>
       <div class="chat-panel" style="margin-top:16px">
-        <div class="chat-panel-title">Ask the Company Brain about these notes</div>
-        <div class="quick-actions">
-          <button class="qa-btn" onclick="notesAsk('Turn these notes into a structured action plan with owners and monitoring KPIs.')">Action plan</button>
-          <button class="qa-btn" onclick="notesAsk('Check these notes against the Company Brain: which statements are supported, contradicted or unsupported by the facts?')">Fact-check</button>
-        </div>
+        <div class="chat-panel-title">Notes assistant · checks your notes against the Company Brain</div>
+        <div class="quick-actions" id="notes-prompts"></div>
         <div class="chat-area" id="chat-notes"></div>
+        <div class="input-row"><input class="ai-input" id="notes-input" placeholder="Ask anything about these notes…" onkeydown="if(event.key==='Enter')notesAsk()"><button class="send-btn" onclick="notesAsk()">Send</button></div>
       </div>
     </div>
 
@@ -1583,6 +1632,20 @@ img,canvas,svg{max-width:100%}
       <span class="modal-close" onclick="closeFact()">×</span>
     </div>
     <div id="fact-modal-body"></div>
+  </div>
+</div>
+
+<!-- AI ANALYSIS MODAL -->
+<div class="modal-overlay" id="ai-modal" onclick="if(event.target===this)closeAIModal()">
+  <div class="modal-box" style="width:640px">
+    <div class="modal-header">
+      <span class="modal-ai-avatar">🤖</span>
+      <div class="modal-title" id="ai-modal-title">AI analysis</div>
+      <span class="modal-close" onclick="closeAIModal()">×</span>
+    </div>
+    <div id="modal-chat-area" class="chat-area"></div>
+    <div class="input-row"><input class="ai-input" id="modal-input" placeholder="Ask a follow-up…" onkeydown="if(event.key==='Enter')sendModalMessage()"><button class="send-btn" onclick="sendModalMessage()">Send</button></div>
+    <div class="modal-actions"><button class="modal-action-btn" onclick="logLastExchange('modal-chat-area')">📋 Log last answer to the Decision Log</button></div>
   </div>
 </div>
 
@@ -1697,7 +1760,7 @@ function openFact(id){const f=FACT[id];if(!f)return;
     (hist?'<div class="ix-sub" style="margin-top:12px">All periods for this metric</div><div class="prov-row">'+hist+'</div>':'');
   document.getElementById('fact-modal').classList.add('open')}
 function closeFact(){document.getElementById('fact-modal').classList.remove('open')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFact()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFact();closeAIModal()}});
 
 // ── charts (inline SVG, no external library) ─────
 function svgBars(title,items,opts){ // items: [{label,value,fact,display}]
@@ -1898,19 +1961,114 @@ function renderEvidence(){
 }
 
 // ── decision log & notes (browser storage) ──
+// ── Decision layer: decision cards, page AI, Decision Room, decision log, notes ──
+// Decision cards, prompts and note actions come from config/company.json
+// (dashboard.decisions, pageChats, decisionRoom, notesActions). Figures inside a
+// card's text are written as {F003} and filled from the Company Brain with a
+// clickable provenance chip, so no number is typed into the card.
+const DEC_LEVEL={L0:'Board',L1:'CEO / CFO',L2:'Functional head',L3:'Routine'};
+const DEC_STATUS={proposed:'Proposed',approved:'Approved',in_progress:'In progress',done:'Done',deferred:'Deferred'};
+const cardDecisions=()=>DASH().decisions||[];
+function factText(s){return ixEsc(s).replace(/\{(F\d{2,})\}/g,(m,id)=>{const f=FACT[id];
+  return f?'<button class="prov-inline" onclick="event.stopPropagation();openFact(\''+id+'\')" title="'+ixAttr(id+' · '+periodLabel(f.period)+' · '+scopeLabel(f.scope)+' · '+basisLabel(f.claimType))+'">'+ixEsc(fmtFact(f,{short:1}))+'</button>':'<span class="ix-chip" title="This fact is not in the Company Brain">'+id+' not found</span>'})}
+function factPlain(s){return String(s||'').replace(/\{(F\d{2,})\}/g,(m,id)=>{const f=FACT[id];return f?fmtFact(f,{short:1})+' ('+id+')':id})}
+function shortTitle(q){q=String(q||'').trim();return q.length>140?q.slice(0,137)+'…':q}
+function cardRecord(id){return decisions().find(d=>d.cardId===id)||null}
+function decisionCardHtml(c){
+  const rec=cardRecord(c.id),lvl=c.level||'L1';
+  const lvlBadge='<span class="badge '+(lvl==='L0'?'badge-hc':'badge-hs')+'">'+ixEsc(lvl+' · '+(DEC_LEVEL[lvl]||''))+'</span>';
+  const stBadge=c.statusLabel?'<span class="badge badge-status-'+(c.status==='crit'?'crit':c.status==='on'?'on':'warn')+'">'+ixEsc(c.statusLabel)+'</span>':'';
+  const recBadge=rec?'<span class="badge badge-ai">Recorded · '+ixEsc(DEC_STATUS[rec.status]||'Proposed')+'</span>':'<span class="badge badge-gvm-warn">Awaiting decision</span>';
+  const chips=(c.facts||[]).map(id=>FACT[id]?provChip(FACT[id]):'').join(' ');
+  return '<div class="decision-card" data-card="'+ixAttr(c.id)+'"><div class="decision-header" onclick="toggleDecision(this)"><div><div class="decision-title">'+ixEsc(c.title)+'</div><div class="decision-meta">'+lvlBadge+stBadge+recBadge+(c.owner?'<span class="ix-chip">'+ixEsc(c.owner)+'</span>':'')+'</div></div><span class="decision-chev">▶</span></div>'+
+    '<div class="decision-body"><p>'+factText(c.context)+'</p>'+(c.question?'<div class="decision-q">Decision needed: '+ixEsc(c.question)+'</div>':'')+
+    (c.kpi?'<div class="ix-kv" style="margin-bottom:10px"><b>Monitoring KPI</b>'+ixEsc(c.kpi)+'</div>':'')+
+    (chips?'<div class="prov-row" style="margin-bottom:12px">'+chips+'</div>':'')+
+    '<div class="decision-actions"><button class="qa-btn" onclick="openAIModal(\''+ixAttr(c.id)+'\')">🤖 AI analysis</button><button class="qa-btn" onclick="recordFromCard(\''+ixAttr(c.id)+'\')">📋 '+(rec?'Record an update':'Record decision')+'</button>'+
+    (c.link&&c.link.page?'<button class="qa-btn" onclick="showPage(\''+ixAttr(c.link.page)+'\')">'+ixEsc(c.link.label||'Open')+' →</button>':'')+'</div></div></div>'}
+function toggleDecision(h){const card=h.closest('.decision-card');card.classList.toggle('open');card.querySelector('.decision-body').classList.toggle('open')}
+function renderHomeDecisions(){const el=document.getElementById('home-decisions');if(!el)return;const cs=cardDecisions();el.innerHTML=cs.length?cs.map(decisionCardHtml).join(''):ixEmpty('No strategic decisions configured yet.')}
+
+// ── shared chat ──
+async function chatAsk(areaId,q,key,depth,send){const area=document.getElementById(areaId);if(!area||!q)return;
+  const u=document.createElement('div');u.className='ai-bubble user-bubble';u.textContent=q;area.appendChild(u);
+  const a=document.createElement('div');a.className='ai-bubble';a.innerHTML=typingHtml('Checking the Company Brain');area.appendChild(a);area.scrollTop=area.scrollHeight;
+  try{const r=await askBackend(send||q,key,depth||'executive');a.innerHTML=renderMarkdown(r.text+agentFooter(r));area._last={q:q,a:r.text};
+    const b=document.createElement('button');b.className='qa-btn chat-log-btn';b.textContent='📋 Log as decision';b.onclick=()=>addDecision({title:shortTitle(q),why:r.text,level:'L1',owner:'',kpi:'',status:'proposed'});a.appendChild(b)}
+  catch(e){a.innerHTML=renderMarkdown((e&&e.message)||'⚠️ Connection error.'+(D&&D.mode!=='supabase'?' AI answers need the Supabase database and OpenAI key to be configured.':''))}
+  area.scrollTop=area.scrollHeight}
+function logLastExchange(areaId){const area=document.getElementById(areaId);const l=area&&area._last;if(!l){showToast('Ask a question first');return}
+  addDecision({title:shortTitle(l.q),why:l.a,level:'L1',owner:'',kpi:'',status:'proposed'})}
+
+// ── AI chat on each page ──
+function renderPageChats(){const pc=DASH().pageChats||{};
+  Object.keys(pc).forEach(pg=>{const page=document.getElementById('page-'+pg),cfg=pc[pg];if(!page||!cfg)return;
+    let box=document.getElementById('pc-'+pg);if(!box){box=document.createElement('div');box.id='pc-'+pg;box.className='chat-panel page-chat';page.appendChild(box)}
+    box.innerHTML='<div class="chat-panel-title">🤖 '+ixEsc(cfg.title||'Ask about this page')+'</div><div class="quick-actions">'+
+      (cfg.prompts||[]).map((p,i)=>'<button class="qa-btn" onclick="pageAsk(\''+ixAttr(pg)+'\','+i+')" title="'+ixAttr(p.q)+'">'+ixEsc(p.label||p.q)+'</button>').join('')+
+      '</div><div class="chat-area" id="chat-pg-'+ixAttr(pg)+'"></div><div class="input-row"><input class="ai-input" id="pg-input-'+ixAttr(pg)+'" placeholder="Ask about this page…" onkeydown="if(event.key===\'Enter\')pageAsk(\''+ixAttr(pg)+'\')"><button class="send-btn" onclick="pageAsk(\''+ixAttr(pg)+'\')">Send</button></div>'})}
+function pageAsk(pg,i){let q;if(i!=null){const p=((DASH().pageChats||{})[pg]||{}).prompts||[];q=p[i]&&p[i].q}else{const inp=document.getElementById('pg-input-'+pg);q=(inp.value||'').trim();inp.value=''}
+  if(q)chatAsk('chat-pg-'+pg,q,'page-'+pg,'executive')}
+
+// ── AI analysis modal (deep analysis of one decision) ──
+let MODAL_KEY='modal';
+function openAIModal(cardId,title,prompt){const c=cardDecisions().find(x=>x.id===cardId);
+  const t=c?c.title:(title||'AI analysis'),q=c?(c.aiPrompt||('Analyse this decision using only the Company Brain: '+c.title)):prompt;
+  document.getElementById('ai-modal-title').textContent=t;const area=document.getElementById('modal-chat-area');area.innerHTML='';area._last=null;
+  MODAL_KEY='modal-'+Date.now();document.getElementById('ai-modal').classList.add('open');
+  if(q)chatAsk('modal-chat-area',q,MODAL_KEY,'deep')}
+function closeAIModal(){const m=document.getElementById('ai-modal');if(m)m.classList.remove('open')}
+function sendModalMessage(){const inp=document.getElementById('modal-input');const q=(inp.value||'').trim();if(!q)return;inp.value='';chatAsk('modal-chat-area',q,MODAL_KEY,'deep')}
+
+// ── Decision Room ──
+function decStats(){const cs=cardDecisions(),ds=decisions();
+  const open=cs.filter(c=>{const r=cardRecord(c.id);return !r||!['approved','in_progress','done'].includes(r.status)}).length;
+  const moving=ds.filter(d=>['approved','in_progress'].includes(d.status)).length;
+  const board=cs.filter(c=>c.level==='L0').length+ds.filter(d=>d.level==='L0'&&!d.cardId).length;
+  const st=(n,l)=>'<div class="dec-stat"><b>'+n+'</b><span>'+l+'</span></div>';
+  return st(open,'Open strategic decisions')+st(ds.length,'Recorded in this browser')+st(moving,'Approved or in progress')+st(board,'Board-level (L0)')}
+function renderDecisionRoom(){const s=document.getElementById('dr-stats');if(!s)return;s.innerHTML=decStats();
+  const cs=cardDecisions();document.getElementById('dr-decisions').innerHTML=cs.length?cs.map(decisionCardHtml).join(''):ixEmpty('No strategic decisions configured yet.');
+  document.getElementById('dr-prompts').innerHTML=((DASH().decisionRoom||{}).prompts||[]).map((p,i)=>'<button class="qa-btn" onclick="drAsk('+i+')" title="'+ixAttr(p.q)+'">'+ixEsc(p.label||p.q)+'</button>').join('')}
+function drAsk(i){let q;if(i!=null){const p=(DASH().decisionRoom||{}).prompts||[];q=p[i]&&p[i].q}else{const inp=document.getElementById('dr-input');q=(inp.value||'').trim();inp.value=''}
+  if(q)chatAsk('chat-dr',q,'decision-room','deep')}
+
+// ── Decision Log (saved in this browser) ──
 function decisions(){try{return JSON.parse(localStorage.getItem(LS('decisions'))||'[]')}catch(e){return []}}
+function saveDecisions(all){try{localStorage.setItem(LS('decisions'),JSON.stringify(all))}catch(e){}}
+function refreshDecisionViews(){renderDecisions();renderHomeDecisions();renderDecisionRoom()}
 function addDecision(pre){const v=id=>(document.getElementById(id).value||'').trim();
-  const d=pre||{title:v('dec-title'),why:v('dec-why'),level:document.getElementById('dec-level').value,owner:v('dec-owner'),kpi:v('dec-kpi')};
-  if(!d.title){showToast('Add a decision title first');return}d.at=new Date().toISOString();d.id='D'+Date.now();
-  const all=decisions();all.unshift(d);try{localStorage.setItem(LS('decisions'),JSON.stringify(all))}catch(e){}
-  if(!pre)['dec-title','dec-why','dec-owner','dec-kpi'].forEach(id=>document.getElementById(id).value='');renderDecisions();showToast('Decision recorded')}
-function deleteDecision(id){const all=decisions().filter(d=>d.id!==id);try{localStorage.setItem(LS('decisions'),JSON.stringify(all))}catch(e){}renderDecisions()}
-function renderDecisions(){const ds=decisions();document.getElementById('dec-list').innerHTML=ds.length?ds.map(d=>'<div class="ix-card" style="margin-top:12px"><div class="ix-card-top"><span class="ix-chip">'+ixEsc(d.level||'')+'</span>'+(d.owner?'<span class="ix-chip">'+ixEsc(d.owner)+'</span>':'')+'<span class="ix-date">'+ixEsc(new Date(d.at).toLocaleString('en-IN'))+'</span></div><div class="ix-card-title">'+ixEsc(d.title)+'</div>'+(d.why?'<div class="ix-card-text">'+renderMarkdown(d.why)+'</div>':'')+(d.kpi?'<div class="ix-kv"><b>Monitoring KPI</b>'+ixEsc(d.kpi)+'</div>':'')+'<div class="ix-card-foot"><button class="qa-btn" onclick="deleteDecision(\''+d.id+'\')">Remove</button></div></div>').join(''):ixEmpty('No decisions recorded yet.')}
+  const fromForm=!pre;const d=pre||{title:v('dec-title'),why:v('dec-why'),level:document.getElementById('dec-level').value,owner:v('dec-owner'),kpi:v('dec-kpi'),status:document.getElementById('dec-status').value,cardId:document.getElementById('dec-title').dataset.card||''};
+  if(!d.title){showToast('Add a decision title first');return}d.at=new Date().toISOString();d.id='D'+Date.now();d.status=d.status||'proposed';
+  const all=decisions();all.unshift(d);saveDecisions(all);
+  if(fromForm){['dec-title','dec-why','dec-owner','dec-kpi'].forEach(id=>document.getElementById(id).value='');document.getElementById('dec-title').dataset.card='';document.getElementById('dec-status').value='proposed'}
+  refreshDecisionViews();showToast('Decision recorded in the Decision Log')}
+function recordFromCard(id){const c=cardDecisions().find(x=>x.id===id);if(!c)return;showPage('decisions');
+  const set=(k,v)=>{document.getElementById(k).value=v||''};
+  set('dec-title',c.title);document.getElementById('dec-title').dataset.card=c.id;
+  set('dec-why',factPlain(c.context)+(c.question?'\n\nDecision needed: '+c.question:'')+(c.facts&&c.facts.length?'\n\nEvidence: '+c.facts.join(', '):''));
+  document.getElementById('dec-level').value=DEC_LEVEL[c.level]?c.level:'L1';set('dec-owner',c.owner);set('dec-kpi',c.kpi);document.getElementById('dec-status').value='proposed';
+  setTimeout(()=>{const t=document.getElementById('dec-title');t.scrollIntoView({behavior:'smooth',block:'center'});t.focus()},60)}
+function setDecisionStatus(id,st){const all=decisions();const d=all.find(x=>x.id===id);if(!d)return;d.status=st;d.updatedAt=new Date().toISOString();saveDecisions(all);refreshDecisionViews();showToast('Status updated')}
+function deleteDecision(id){saveDecisions(decisions().filter(d=>d.id!==id));refreshDecisionViews()}
+function renderDecisions(){const ds=decisions();
+  const st=document.getElementById('dec-stats');if(st)st.innerHTML=decStats();
+  const op=document.getElementById('dec-open');if(op){const open=cardDecisions().filter(c=>!cardRecord(c.id));op.innerHTML=open.length?open.map(decisionCardHtml).join(''):ixEmpty('Every strategic decision on the Command Centre has been recorded.')}
+  const card=id=>{const c=cardDecisions().find(x=>x.id===id);return c?'<span class="ix-chip" title="From the Command Centre decision card">'+ixEsc(c.title)+'</span>':''};
+  document.getElementById('dec-list').innerHTML=ds.length?ds.map(d=>'<div class="ix-card" style="margin-top:12px"><div class="ix-card-top"><span class="ix-chip">'+ixEsc((d.level||'')+(DEC_LEVEL[d.level]?' · '+DEC_LEVEL[d.level]:''))+'</span>'+(d.owner?'<span class="ix-chip">'+ixEsc(d.owner)+'</span>':'')+(d.cardId?card(d.cardId):'')+'<span class="ix-date">'+ixEsc(new Date(d.at).toLocaleString('en-IN'))+'</span></div><div class="ix-card-title">'+ixEsc(d.title)+'</div>'+(d.why?'<div class="ix-card-text">'+renderMarkdown(d.why)+'</div>':'')+(d.kpi?'<div class="ix-kv"><b>Monitoring KPI</b>'+ixEsc(d.kpi)+'</div>':'')+
+    '<div class="ix-card-foot"><select class="dec-status-sel" onchange="setDecisionStatus(\''+ixAttr(d.id)+'\',this.value)">'+Object.keys(DEC_STATUS).map(k=>'<option value="'+k+'"'+((d.status||'proposed')===k?' selected':'')+'>'+DEC_STATUS[k]+'</option>').join('')+'</select><button class="qa-btn" onclick="deleteDecision(\''+ixAttr(d.id)+'\')">Remove</button></div></div>').join(''):ixEmpty('No decisions recorded yet. Record one from a decision card, an AI answer, or the form above.')}
+
+// ── Leader notes (saved in this browser) ──
 function saveNotes(v){try{localStorage.setItem(LS('notes'),v)}catch(e){}}
 function loadNotes(){try{document.getElementById('notes-area').value=localStorage.getItem(LS('notes'))||''}catch(e){}}
-async function notesAsk(prompt){const notes=document.getElementById('notes-area').value.trim();const area=document.getElementById('chat-notes');if(!notes){showToast('Write some notes first');return}
-  const a=document.createElement('div');a.className='ai-bubble';a.innerHTML=typingHtml('Analysing notes');area.appendChild(a);
-  try{const r=await askBackend(prompt+'\n\nNOTES:\n'+notes,'notes','executive');a.innerHTML=renderMarkdown(r.text+agentFooter(r))}catch(e){a.innerHTML=renderMarkdown(e.message||'Connection error')}}
+const NOTES_DEFAULT=[{label:'Action plan',q:'Turn these notes into a structured action plan with owners and monitoring KPIs.'},{label:'Fact-check',q:'Check these notes against the Company Brain: which statements are supported, contradicted or unsupported by the facts?'}];
+function notesActions(){return DASH().notesActions||NOTES_DEFAULT}
+function renderNotes(){loadNotes();const el=document.getElementById('notes-prompts');if(el)el.innerHTML=notesActions().map((p,i)=>'<button class="qa-btn" onclick="notesAsk('+i+')" title="'+ixAttr(p.q)+'">'+ixEsc(p.label||p.q)+'</button>').join('')}
+function appendNote(tag){const ta=document.getElementById('notes-area');const stamp=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  ta.value=(ta.value&&!/\n$/.test(ta.value)?ta.value+'\n':ta.value)+stamp+' · '+tag;saveNotes(ta.value);ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length;ta.scrollTop=ta.scrollHeight}
+async function notesAsk(i){const notes=document.getElementById('notes-area').value.trim();if(!notes){showToast('Write some notes first');return}
+  let q;if(typeof i==='number'){const p=notesActions()[i];q=p&&p.q}else{const inp=document.getElementById('notes-input');q=(inp.value||'').trim();inp.value=''}
+  if(!q)return;chatAsk('chat-notes',q,'notes','executive',q+'\n\nNOTES:\n'+notes)}
 
 // ── Ask the Company Brain ───────────────
 function renderAsk(){document.getElementById('ask-suggest').innerHTML=(DASH().suggestedQuestions||[]).map(q=>'<button class="qa-btn" onclick="intelQuickAsk(this.textContent)">'+ixEsc(q)+'</button>').join('')}
@@ -1930,7 +2088,7 @@ async function sendIntelMessage(){const input=document.getElementById('intel-inp
 function renderAll(){
   const safe=(name,fn)=>{try{fn()}catch(e){console.error(name,e)}};
   safe('home',renderHome);safe('leader',renderLeader);safe('finance',renderFinance);safe('operations',renderOperations);safe('commercial',renderCommercial);
-  safe('strategy',renderStrategy);safe('risk',renderRisk);safe('ask',renderAsk);safe('decisions',renderDecisions);safe('notes',loadNotes);
+  safe('strategy',renderStrategy);safe('risk',renderRisk);safe('ask',renderAsk);safe('homeDecisions',renderHomeDecisions);safe('pageChats',renderPageChats);safe('decisionRoom',renderDecisionRoom);safe('decisions',renderDecisions);safe('notes',renderNotes);
   const sel=document.getElementById('ev-scope');[...new Set(D.facts.map(f=>f.scope).filter(Boolean))].sort().forEach(s=>sel.add(new Option(scopeLabel(s),s)));
   document.getElementById('ev-sub').textContent=D.counts.facts+' facts · '+D.counts.sources+' sources · '+D.events.length+' events · '+D.gaps.length+' data gaps';
   safe('evidence',renderEvidence);
